@@ -1,0 +1,1254 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Smart Exam Guard UAS Sosiologi XII</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: guru = sidebar + konten; siswa = satu kolom minimalis dengan panel nomor soal */
+:root{
+  --bg:#f3f6fc; --surface:#ffffff; --surface2:#eef2fa; --ink:#0d1a3a; --muted:#5b688a; --line:#dce3f2;
+  --navy:#0f2a5c; --navy2:#16357a; --on-navy:#ffffff; --on-navy-muted:#aebde0;
+  --accent:#2f6bff; --accent-ink:#ffffff; --accent-soft:#e5edff;
+  --ok:#0f7a58; --ok-bg:#d9f4e8; --warn:#9a5a00; --warn-bg:#ffefc9; --bad:#b9232b; --bad-bg:#fde2e3;
+  --shadow:0 1px 2px rgba(13,26,58,.06),0 6px 20px rgba(13,26,58,.06);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#09112a; --surface:#111c3b; --surface2:#172650; --ink:#e8eefc; --muted:#9dabd0; --line:#243566;
+  --navy:#0a1533; --navy2:#13244f; --on-navy:#eef3ff; --on-navy-muted:#8fa0cc;
+  --accent:#5b8dff; --accent-ink:#06122e; --accent-soft:#1a2d62;
+  --ok:#4fd8a3; --ok-bg:#0f3b2d; --warn:#ffc860; --warn-bg:#41310c; --bad:#ff8087; --bad-bg:#4b1a20;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#09112a; --surface:#111c3b; --surface2:#172650; --ink:#e8eefc; --muted:#9dabd0; --line:#243566;
+  --navy:#0a1533; --navy2:#13244f; --on-navy:#eef3ff; --on-navy-muted:#8fa0cc;
+  --accent:#5b8dff; --accent-ink:#06122e; --accent-soft:#1a2d62;
+  --ok:#4fd8a3; --ok-bg:#0f3b2d; --warn:#ffc860; --warn-bg:#41310c; --bad:#ff8087; --bad-bg:#4b1a20;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+.phone{width:min(100%,430px);height:100vh;height:100dvh;overflow-x:hidden;overflow-y:auto;background:var(--bg);transform:translateZ(0);position:relative;margin:0 auto}
+body{background:var(--surface2)}
+@media (min-width:480px){body{display:grid;place-items:center}.phone{height:min(calc(100dvh - 24px),900px);border-radius:28px;border:1px solid var(--line);box-shadow:0 24px 70px rgba(13,26,58,.28)}}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-left:max(0px,env(safe-area-inset-left,0px));padding-right:max(0px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;min-width:0}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label.fl{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muted)}
+label.fl small{font-weight:400}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 15px;border-radius:9px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:13.5px;white-space:nowrap}
+.btn:hover{background:var(--surface2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.navy{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.btn.dng{color:var(--bad)}
+.btn.sm{padding:6px 10px;font-size:12.5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.pad{padding:20px}
+.muted{color:var(--muted)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+.p-ok{background:var(--ok-bg);color:var(--ok)} .p-warn{background:var(--warn-bg);color:var(--warn)} .p-bad{background:var(--bad-bg);color:var(--bad)}
+.p-info{background:var(--accent-soft);color:var(--accent)} .p-mute{background:var(--surface2);color:var(--muted)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.04em;background:var(--surface2);padding:2px 8px;border-radius:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--surface2);padding:10px 12px;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:middle}
+td.num,th.num{text-align:center;font-variant-numeric:tabular-nums}
+.empty{padding:34px 20px;text-align:center;color:var(--muted)}
+.note{border-radius:12px;padding:12px 14px;background:var(--accent-soft);color:var(--ink);font-size:13px;display:flex;gap:10px}
+.note.warn{background:var(--warn-bg)}
+.note .ic{margin-top:2px;color:var(--accent)} .note.warn .ic{color:var(--warn)}
+
+/* login */
+.login{min-height:100%;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.login-l{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:var(--on-navy);padding:48px max(32px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.login-l h1{font-size:34px;line-height:1.12;font-weight:800;max-width:15ch}
+.login-l p{color:var(--on-navy-muted);max-width:44ch}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:var(--accent-ink)}
+.feat{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.feat li{display:flex;gap:10px;color:var(--on-navy-muted);font-size:13.5px}
+.feat .ic{color:#7ea2ff;margin-top:2px}
+.login-r{display:grid;place-items:center;padding:32px max(16px,env(safe-area-inset-right,0px))}
+.login-card{width:100%;max-width:420px;display:grid;gap:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border-radius:11px;padding:4px;gap:4px}
+.seg button{border:0;background:none;padding:9px;border-radius:8px;font-weight:700;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.form{display:grid;gap:13px}
+.hint{font-size:12.5px;color:var(--muted);background:var(--surface2);border-radius:10px;padding:10px 12px}
+.err{color:var(--bad);font-size:13px;font-weight:600}
+
+/* teacher shell */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
+.side{background:var(--navy);color:var(--on-navy);padding:18px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;height:100dvh}
+.side .brand{padding:4px 8px;font-size:15px}
+.nav{display:grid;gap:3px}
+.nav button{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;border:0;background:none;color:var(--on-navy-muted);font-weight:600;font-size:14px;text-align:left}
+.nav button:hover{background:rgba(255,255,255,.07);color:var(--on-navy)}
+.nav button.on{background:var(--accent);color:var(--accent-ink)}
+.nav .badge{margin-left:auto;font-size:11px;background:rgba(255,255,255,.16);padding:1px 8px;border-radius:99px;font-variant-numeric:tabular-nums}
+.nav .on .badge{background:rgba(255,255,255,.28)}
+.side-foot{margin-top:auto;display:grid;gap:8px;font-size:13px;color:var(--on-navy-muted)}
+.side-foot .btn{background:rgba(255,255,255,.08);border-color:transparent;color:var(--on-navy)}
+.side-foot .btn:hover{background:rgba(255,255,255,.15)}
+.main{padding:26px clamp(16px,3vw,36px) 60px;min-width:0;max-width:1280px;width:100%}
+.ph{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.ph h2{font-size:24px;font-weight:800}
+.ph p{color:var(--muted);margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px}
+.stat{padding:16px 18px}
+.stat b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{color:var(--muted);font-size:13px}
+.stat.bad b{color:var(--bad)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
+.feed{display:grid;gap:0}
+.feed li{list-style:none;padding:11px 0;border-top:1px solid var(--line);display:flex;gap:10px}
+.feed li:first-child{border-top:0}
+.feed{margin:0;padding:0}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px}
+.d-ok{background:var(--ok)} .d-warn{background:#e9a30f} .d-bad{background:var(--bad)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--accent);border-color:var(--accent)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-weight:500;color:var(--ink)}
+.chk input{width:auto;margin-top:3px}
+.qe{padding:16px;display:grid;gap:10px;margin-bottom:12px}
+.qe-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qe-h b{font-size:14px}
+.qo{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;align-items:center}
+.qo input[type=radio]{width:auto}
+.qo .lt{font-weight:800;width:20px}
+.topbar-m{display:none}
+.overlay{position:fixed;inset:0;background:rgba(6,12,30,.55);display:grid;place-items:center;padding:16px;z-index:60;overflow:auto}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:100%;max-width:560px;padding:24px;display:grid;gap:14px;max-height:92vh;overflow:auto}
+.modal.wide{max-width:760px}
+.modal.danger{border:2px solid var(--bad)}
+.modal.danger h3{color:var(--bad);display:flex;gap:8px;align-items:center;text-transform:uppercase;letter-spacing:.02em}
+.btn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.modal h3{font-size:19px;font-weight:800}
+.tl{margin:0;padding:0;list-style:none;display:grid;gap:0;max-height:340px;overflow:auto}
+.tl li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.tl li:first-child{border-top:0}
+.tl time{color:var(--muted);font-variant-numeric:tabular-nums}
+.tl .c{font-weight:700;color:var(--warn)}
+.toasts{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));display:grid;gap:8px;z-index:90;max-width:min(380px,calc(100vw - 32px))}
+.toast{background:var(--navy);color:var(--on-navy);padding:11px 14px;border-radius:11px;box-shadow:0 8px 28px rgba(0,0,0,.3);font-size:13.5px;display:flex;gap:9px}
+.toast.warn{background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn)}
+.help-t td:first-child{white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.prose{display:grid;gap:12px;max-width:78ch}
+.prose ul{margin:0;padding-left:20px;display:grid;gap:5px}
+.prose h3{font-size:16px;margin-top:8px}
+
+/* student */
+.ex{min-height:100%;display:flex;flex-direction:column}
+.ex-top{background:var(--navy);color:var(--on-navy);padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:12px;align-items:center;position:sticky;top:0;z-index:20}
+.ex-top .t{min-width:0;flex:1}
+.ex-top .t b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-top .t span{font-size:12px;color:var(--on-navy-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:19px;background:rgba(255,255,255,.12);padding:6px 13px;border-radius:10px;letter-spacing:.02em}
+.timer.low{background:#f5b53a;color:#2b1c00} .timer.crit{background:#e5484d;color:#fff}
+.sync{font-size:12px;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.sync.off{background:#f5b53a;color:#2b1c00}
+.banner{background:var(--warn-bg);color:var(--warn);padding:9px max(16px,env(safe-area-inset-left,0px));font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600}
+.ex-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;padding:22px max(16px,env(safe-area-inset-left,0px));max-width:1180px;width:100%;margin:0 auto;align-items:start}
+.qcard{padding:26px;display:grid;gap:18px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.qmeta b{color:var(--accent);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.qtext{font-size:17px;line-height:1.6;white-space:pre-line;max-width:70ch}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);width:100%}
+.opt:hover{border-color:var(--accent)}
+.opt .l{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--surface2);font-size:13px}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}
+.opt.sel .l{background:var(--accent);color:var(--accent-ink)}
+.opt span.tx{padding-top:3px;font-size:15px}
+.qnav{padding:18px;display:grid;gap:14px;position:sticky;top:72px}
+.ngrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.nb{position:relative;aspect-ratio:1;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;display:grid;place-items:center}
+.nb.ans{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.nb.cur{outline:2.5px solid var(--accent);outline-offset:1.5px}
+.nb.fl::after{content:"";position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#f0a50f;border:2px solid var(--surface)}
+.legend{display:grid;gap:6px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;gap:8px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--line);display:inline-block;position:relative}
+.legend i.a{background:var(--navy);border-color:var(--navy)} .legend i.f{border-radius:50%;background:#f0a50f;border-color:#f0a50f}
+.ex-foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:11px max(16px,env(safe-area-inset-left,0px)) calc(11px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.ex-foot .btn{min-width:110px}
+.navtoggle{display:none}
+.lobby{max-width:640px;margin:0 auto;padding:36px 16px;display:grid;gap:16px}
+.rules{margin:0;padding-left:20px;display:grid;gap:7px}
+.score{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.rs div{background:var(--surface2);border-radius:12px;padding:12px}
+.rs b{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+@media all{
+  .login{grid-template-columns:1fr}
+  .login-l{padding:28px max(20px,env(safe-area-inset-left,0px))} .login-l h1{font-size:26px} .login-l .feat{display:none}
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{min-width:0}
+  .side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px 12px;gap:8px}
+  .side .nav{display:flex;overflow-x:auto;flex:1 1 100%;order:3;gap:6px}
+  .side .nav button{white-space:nowrap;padding:8px 12px}
+  .side-foot{margin:0 0 0 auto;display:flex;align-items:center}
+  .side-foot .who{display:none}
+  .split{grid-template-columns:1fr}
+  .ex-main{grid-template-columns:1fr;padding-top:14px}
+  .qnav{position:fixed;inset:auto 0 0 0;top:auto;z-index:40;border-radius:16px 16px 0 0;max-height:70vh;overflow:auto;transform:translateY(105%);transition:transform .2s;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .qnav.open{transform:none;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+  .navtoggle{display:inline-flex}
+  .qcard{padding:18px}
+  .qtext{font-size:16px}
+  .ngrid{grid-template-columns:repeat(8,1fr)}
+  .ex-foot .btn{flex:1;min-width:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<div class="phone" id="phone"><div id="app"></div><div class="toasts" id="toasts"></div><div id="mroot"></div></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   SMART EXAM GUARD  —  UAS Sosiologi XII
+   Arsitektur: UI  ->  objek `Server` (API)  ->  penyimpanan.
+   Di versi demo ini `Server` berjalan di browser dan menyimpan data di
+   localStorage. Semua validasi (waktu, jawaban, nilai, hak akses) berada
+   di dalam `Server` sehingga dapat dipindahkan apa adanya ke backend nyata
+   (lihat menu "Panduan & Batasan").
+   ===================================================================== */
+const SEED_Q = [{"text": "Dahulu masyarakat di sebuah desa mengirimkan kabar kepada kerabat yang tinggal jauh menggunakan surat. Seiring perkembangan teknologi, masyarakat mulai menggunakan telepon pintar dan aplikasi pesan instan. Perubahan tersebut menunjukkan bahwa perubahan sosial mencakup ....", "options": ["perubahan kondisi alam yang memengaruhi kehidupan manusia", "perubahan pola perilaku dan kebiasaan masyarakat akibat perkembangan teknologi", "perubahan jumlah penduduk yang menyebabkan perpindahan wilayah", "perubahan bentuk bangunan yang tidak berkaitan dengan kehidupan sosial", "perubahan kondisi ekonomi tanpa memengaruhi interaksi masyarakat"], "key": "B", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Sebuah desa mengalami perubahan secara bertahap. Awalnya masyarakat hanya menggunakan alat pertanian tradisional, kemudian mulai menggunakan mesin sederhana, hingga akhirnya menerapkan teknologi pertanian modern. Berdasarkan kecepatannya, perubahan tersebut termasuk ....", "options": ["revolusi karena mengubah kehidupan masyarakat", "perubahan besar karena memengaruhi ekonomi", "evolusi karena berlangsung secara perlahan dan bertahap", "regress karena teknologi menggantikan tenaga manusia", "perubahan tidak direncanakan karena terjadi secara alami"], "key": "C", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Dalam beberapa tahun terakhir, penggunaan mesin otomatis di berbagai pabrik meningkat pesat. Akibatnya, proses produksi berubah secara mendasar dan sebagian tenaga kerja harus menyesuaikan keterampilannya. Berdasarkan kecepatannya dan pengaruhnya, perubahan tersebut paling tepat dikategorikan sebagai ....", "options": ["evolusi dan perubahan kecil", "revolusi dan perubahan besar", "evolusi dan perubahan kecil yang direncanakan", "perubahan kecil dan tidak direncanakan", "revolusi dan perubahan kecil"], "key": "B", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Pemerintah melaksanakan program wajib belajar untuk meningkatkan kualitas pendidikan masyarakat. Program tersebut dirancang dengan tujuan tertentu dan dilaksanakan melalui kebijakan pendidikan. Berdasarkan perencanaannya, perubahan tersebut termasuk ....", "options": ["perubahan tidak direncanakan", "perubahan akibat konflik", "perubahan spontan", "perubahan yang direncanakan", "perubahan akibat bencana alam"], "key": "D", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Sebuah wilayah mengalami banjir besar yang menyebabkan masyarakat kehilangan tempat tinggal. Setelah bencana tersebut, masyarakat mulai berpindah pekerjaan, mengubah pola permukiman, dan membangun sistem kehidupan baru. Perubahan sosial tersebut termasuk ....", "options": ["perubahan yang direncanakan karena masyarakat menginginkan perubahan", "perubahan tidak direncanakan akibat perubahan lingkungan alam", "perubahan kecil karena hanya terjadi pada sebagian masyarakat", "evolusi yang sengaja dilakukan pemerintah", "perubahan akibat penemuan teknologi baru"], "key": "B", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Kehadiran tren pakaian dari luar negeri membuat sebagian remaja mengikuti model pakaian terbaru. Meskipun demikian, perubahan tersebut tidak banyak memengaruhi struktur ekonomi, pendidikan, maupun lembaga sosial masyarakat. Fenomena tersebut termasuk ....", "options": ["perubahan besar", "revolusi sosial", "perubahan kecil", "perubahan struktural", "perubahan yang membawa regress"], "key": "C", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Pembangunan kawasan industri di sebuah daerah menyebabkan perubahan mata pencaharian masyarakat, pola permukiman, hubungan sosial, dan struktur ekonomi. Berdasarkan pengaruhnya, pembangunan tersebut termasuk ....", "options": ["perubahan kecil karena hanya berkaitan dengan pekerjaan", "perubahan besar karena memengaruhi berbagai aspek kehidupan masyarakat", "evolusi karena tidak menimbulkan perubahan sosial", "perubahan tidak direncanakan karena dilakukan perusahaan", "perubahan budaya yang tidak berpengaruh terhadap ekonomi"], "key": "B", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Sebuah sekolah menerapkan sistem pembelajaran digital. Siswa menjadi lebih mudah memperoleh informasi dan mengakses sumber belajar. Namun, sebagian siswa justru semakin jarang berdiskusi secara langsung. Jika dilihat dari arah perubahan sosial, fenomena tersebut menunjukkan bahwa ....", "options": ["seluruh perubahan teknologi selalu membawa progress", "perubahan sosial hanya menghasilkan dampak negatif", "perubahan sosial dapat membawa progress dan regress secara bersamaan", "perubahan sosial tidak berkaitan dengan perilaku masyarakat", "perubahan sosial selalu menyebabkan revolusi"], "key": "C", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Masyarakat di suatu daerah mulai meninggalkan kebiasaan membuang sampah sembarangan setelah pemerintah mengadakan program pengelolaan sampah secara teratur. Perubahan perilaku tersebut menunjukkan bahwa perubahan sosial dapat terjadi pada ....", "options": ["kondisi geografis masyarakat", "pola perilaku dan kebiasaan masyarakat", "keadaan alam tanpa campur tangan manusia", "jumlah sumber daya alam", "kondisi biologis penduduk"], "key": "B", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": false}, {"text": "Perhatikan beberapa fenomena berikut!\n1. Perubahan model rambut di kalangan remaja.\n2. Industrialisasi yang mengubah mata pencaharian masyarakat.\n3. Program pemerintah membangun sekolah baru.\n4. Banjir yang menyebabkan perubahan pola permukiman.\nFenomena yang menunjukkan perubahan besar dan perubahan tidak direncanakan secara berurutan adalah ....", "options": ["1 dan 2", "2 dan 3", "3 dan 4", "2 dan 4", "1 dan 4"], "key": "D", "topic": "Pengertian dan Bentuk-Bentuk Perubahan Sosial", "fixed": true}, {"text": "Jumlah penduduk sebuah kota meningkat pesat akibat tingginya angka kelahiran dan perpindahan penduduk dari desa. Akibatnya, kebutuhan perumahan, transportasi, dan lapangan pekerjaan semakin meningkat. Faktor utama penyebab perubahan sosial tersebut adalah ....", "options": ["pengaruh kebudayaan asing", "perubahan lingkungan alam", "perubahan jumlah penduduk", "peperangan antarnegara", "perkembangan teknologi komunikasi"], "key": "C", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Seorang petani berhasil menemukan metode pengairan baru yang membuat hasil panennya meningkat. Petani lain mulai meniru metode tersebut sehingga sistem pertanian di desa mengalami perubahan. Fenomena tersebut menunjukkan faktor internal berupa ....", "options": ["konflik sosial", "penemuan baru atau inovasi", "pengaruh kebudayaan asing", "perubahan lingkungan alam", "peperangan"], "key": "B", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Masyarakat di sebuah wilayah mengalami konflik akibat pembagian sumber daya alam yang dianggap tidak adil. Konflik tersebut mendorong masyarakat menuntut perubahan sistem pengelolaan sumber daya. Berdasarkan penyebabnya, perubahan tersebut dipengaruhi oleh ....", "options": ["faktor eksternal berupa globalisasi", "faktor internal berupa konflik", "faktor eksternal berupa peperangan", "faktor internal berupa perubahan lingkungan alam", "faktor eksternal berupa perubahan budaya asing"], "key": "B", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Sebuah masyarakat mulai mengubah pola konsumsi dan gaya hidup setelah banyak menerima informasi mengenai budaya negara lain melalui internet. Faktor utama yang mendorong perubahan tersebut adalah ....", "options": ["perubahan jumlah penduduk", "pemberontakan masyarakat", "pengaruh kebudayaan lain dan globalisasi", "perubahan lingkungan alam", "konflik antarkelompok"], "key": "C", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Setelah terjadi gempa bumi, masyarakat di suatu daerah harus membangun kembali rumah, mengubah lokasi permukiman, dan menyesuaikan mata pencaharian. Berdasarkan sumber penyebabnya, perubahan tersebut berasal dari ....", "options": ["faktor internal berupa penemuan baru", "faktor internal berupa konflik sosial", "faktor eksternal berupa perubahan lingkungan alam", "faktor internal berupa pertambahan penduduk", "faktor eksternal berupa perkembangan pendidikan"], "key": "C", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Perkembangan teknologi komunikasi membuat masyarakat dapat berinteraksi dengan orang dari berbagai negara. Akibatnya, kebiasaan, pola pikir, dan gaya hidup masyarakat mengalami perubahan. Faktor penyebab perubahan sosial yang paling tepat adalah ....", "options": ["pemberontakan dan revolusi", "globalisasi", "perubahan jumlah penduduk", "perubahan lingkungan alam", "konflik dalam keluarga"], "key": "B", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Sebuah negara mengalami peperangan dengan negara lain. Setelah perang berakhir, sistem pemerintahan, kehidupan ekonomi, dan hubungan sosial masyarakat mengalami perubahan besar. Fenomena tersebut menunjukkan bahwa perubahan sosial dapat disebabkan oleh ....", "options": ["faktor internal berupa inovasi", "faktor internal berupa perubahan jumlah penduduk", "faktor eksternal berupa peperangan", "faktor internal berupa konflik keluarga", "faktor eksternal berupa penemuan teknologi lokal"], "key": "C", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Perhatikan ilustrasi berikut!\nDi sebuah daerah, kelompok masyarakat merasa tidak puas terhadap sistem pemerintahan yang dianggap tidak adil. Ketidakpuasan tersebut berkembang menjadi gerakan besar yang akhirnya mengubah sistem pemerintahan.\nBerdasarkan ilustrasi tersebut, faktor penyebab perubahan sosial yang paling sesuai adalah ....", "options": ["perubahan lingkungan alam", "pengaruh kebudayaan asing", "pemberontakan atau revolusi", "perubahan jumlah penduduk", "perkembangan teknologi"], "key": "C", "topic": "Faktor Penyebab Perubahan Sosial", "fixed": false}, {"text": "Sebuah desa yang sebelumnya menolak penggunaan teknologi pertanian mulai mengundang ahli dari luar daerah untuk memberikan pelatihan. Setelah masyarakat memahami manfaat teknologi, mereka mulai menggunakannya. Faktor pendorong perubahan sosial dalam ilustrasi tersebut adalah ....", "options": ["sikap terlalu tradisional", "prasangka terhadap hal baru", "kontak dengan masyarakat lain", "kepentingan kelompok tertentu", "ketakutan menghadapi perubahan"], "key": "C", "topic": "Faktor Pendorong dan Penghambat Perubahan Sosial", "fixed": false}, {"text": "Masyarakat yang memiliki tingkat pendidikan tinggi cenderung lebih mudah menerima informasi dan memahami perkembangan ilmu pengetahuan. Kondisi tersebut mempercepat perubahan sosial karena ....", "options": ["pendidikan membuat masyarakat meninggalkan seluruh tradisi", "pendidikan meningkatkan kemampuan masyarakat memahami dan menerima hal baru", "pendidikan menghilangkan seluruh perbedaan sosial", "masyarakat berpendidikan selalu menolak kebudayaan lokal", "pendidikan membuat masyarakat tidak membutuhkan interaksi sosial"], "key": "B", "topic": "Faktor Pendorong dan Penghambat Perubahan Sosial", "fixed": false}, {"text": "Sebuah kelompok masyarakat menolak pembangunan fasilitas internet karena menganggap semua teknologi baru dapat merusak kebiasaan lama. Mereka bahkan tidak bersedia mempelajari manfaat teknologi tersebut. Sikap yang menjadi penghambat perubahan sosial adalah ....", "options": ["sikap terbuka", "toleransi", "keinginan memperbaiki kehidupan", "prasangka terhadap hal baru", "kontak dengan budaya lain"], "key": "D", "topic": "Faktor Pendorong dan Penghambat Perubahan Sosial", "fixed": false}, {"text": "Masyarakat di sebuah daerah masih mempertahankan seluruh kebiasaan lama meskipun sebagian kebiasaan tersebut sudah tidak sesuai dengan kebutuhan zaman. Mereka menolak setiap bentuk pembaruan. Kondisi tersebut menunjukkan faktor penghambat berupa ....", "options": ["pendidikan yang maju", "sikap terlalu tradisional", "keinginan memperbaiki kehidupan", "keterbukaan terhadap perubahan", "toleransi terhadap perbedaan"], "key": "B", "topic": "Faktor Pendorong dan Penghambat Perubahan Sosial", "fixed": false}, {"text": "Sebuah desa yang terletak jauh dari pusat kota jarang berinteraksi dengan masyarakat luar. Akibatnya, informasi dan perkembangan teknologi sulit masuk ke desa tersebut. Faktor penghambat perubahan sosial yang terlihat adalah ....", "options": ["tingginya tingkat pendidikan", "kurangnya hubungan dengan masyarakat lain", "sikap terbuka terhadap perubahan", "keinginan memperbaiki kehidupan", "berkembangnya ilmu pengetahuan"], "key": "B", "topic": "Faktor Pendorong dan Penghambat Perubahan Sosial", "fixed": false}, {"text": "Sebuah perusahaan memperkenalkan teknologi baru yang dapat meningkatkan produktivitas. Namun, sebagian pekerja menolak karena khawatir kehilangan posisi dan keuntungan yang selama ini mereka peroleh. Faktor penghambat perubahan sosial tersebut adalah ....", "options": ["kontak dengan budaya lain", "kepentingan yang telah tertanam kuat", "pendidikan yang maju", "toleransi terhadap perubahan", "keinginan memperbaiki kehidupan"], "key": "B", "topic": "Faktor Pendorong dan Penghambat Perubahan Sosial", "fixed": false}, {"text": "Masyarakat di sebuah daerah memiliki perbedaan kebiasaan dan pandangan hidup. Meskipun demikian, mereka bersedia berdiskusi dan menerima ide baru selama tidak bertentangan dengan nilai positif masyarakat. Sikap tersebut dapat mempercepat perubahan sosial karena menunjukkan ....", "options": ["ketakutan terhadap perubahan", "sikap tertutup terhadap budaya lain", "sikap terbuka dan toleransi", "kepentingan kelompok yang kuat", "prasangka terhadap inovasi"], "key": "C", "topic": "Faktor Pendorong dan Penghambat Perubahan Sosial", "fixed": false}, {"text": "Perkembangan perdagangan melalui internet membuat masyarakat dapat menjual produk tanpa harus memiliki toko fisik. Banyak usaha kecil memperoleh pelanggan dari berbagai daerah. Namun, pedagang yang tidak mampu mengikuti perkembangan teknologi mengalami penurunan pendapatan. Kesimpulan paling tepat adalah ....", "options": ["perubahan teknologi hanya menguntungkan masyarakat perkotaan", "perubahan sosial menciptakan peluang ekonomi sekaligus berpotensi memperbesar kesenjangan", "perkembangan teknologi selalu menyebabkan pengangguran", "perdagangan digital menghilangkan seluruh kegiatan ekonomi tradisional", "perubahan ekonomi tidak berkaitan dengan kemampuan masyarakat beradaptasi"], "key": "B", "topic": "Dampak Perubahan Sosial", "fixed": false}, {"text": "Siswa dapat memperoleh materi pembelajaran melalui internet dengan cepat. Akan tetapi, sebagian siswa menjadi malas membaca buku dan selalu mengandalkan jawaban dari mesin pencari. Fenomena tersebut menunjukkan ....", "options": ["dampak positif berupa meningkatnya individualisme", "dampak negatif berupa ketergantungan terhadap teknologi", "dampak positif berupa lunturnya budaya lokal", "dampak negatif berupa perubahan lingkungan", "dampak positif berupa meningkatnya pengangguran"], "key": "B", "topic": "Dampak Perubahan Sosial", "fixed": false}, {"text": "Masuknya budaya asing melalui media sosial membuat masyarakat mengenal berbagai kebiasaan baru. Sebagian masyarakat dapat mengambil nilai positif, tetapi sebagian lainnya mulai meninggalkan budaya lokal tanpa pertimbangan. Sikap yang paling tepat untuk mengatasi kondisi tersebut adalah ....", "options": ["menolak seluruh budaya asing", "menerima semua budaya asing tanpa pertimbangan", "bersikap selektif dengan mempertahankan budaya lokal yang bernilai positif", "menghindari seluruh bentuk komunikasi dengan masyarakat luar", "mengikuti semua tren agar tidak dianggap tertinggal"], "key": "C", "topic": "Dampak Perubahan Sosial", "fixed": false}, {"text": "Sebuah pabrik menggunakan mesin otomatis untuk menggantikan sebagian pekerjaan manusia. Produksi menjadi lebih cepat dan biaya operasional berkurang, tetapi beberapa pekerja kehilangan pekerjaan karena tidak memiliki keterampilan baru. Dampak perubahan sosial tersebut adalah ....", "options": ["peningkatan efisiensi sekaligus pengangguran akibat otomatisasi", "peningkatan solidaritas sekaligus hilangnya budaya lokal", "peningkatan pendidikan sekaligus pertambahan penduduk", "penurunan produktivitas sekaligus peningkatan kesempatan kerja", "peningkatan komunikasi sekaligus konflik budaya"], "key": "A", "topic": "Dampak Perubahan Sosial", "fixed": false}, {"text": "Masyarakat perkotaan semakin sibuk bekerja dan menggunakan teknologi untuk memenuhi kebutuhan sehari-hari. Interaksi langsung dengan tetangga menjadi semakin jarang. Jika kondisi tersebut terus berlangsung, dampak sosial-budaya yang mungkin terjadi adalah ....", "options": ["meningkatnya solidaritas secara otomatis", "hilangnya seluruh lembaga sosial", "berkembangnya sikap individualisme", "meningkatnya hubungan kekerabatan", "berkurangnya penggunaan teknologi"], "key": "C", "topic": "Dampak Perubahan Sosial", "fixed": false}, {"text": "Sebuah daerah mengalami perkembangan industri yang pesat. Banyak lapangan pekerjaan baru tersedia, tetapi sebagian besar keuntungan hanya dinikmati oleh kelompok masyarakat tertentu. Sementara itu, masyarakat berpenghasilan rendah semakin sulit memenuhi kebutuhan hidup. Fenomena tersebut menunjukkan ....", "options": ["kemajuan ekonomi selalu dinikmati seluruh masyarakat", "perubahan sosial tidak memengaruhi struktur ekonomi", "kesenjangan ekonomi sebagai dampak negatif perubahan sosial", "peningkatan solidaritas akibat industrialisasi", "perubahan sosial hanya terjadi pada bidang pendidikan"], "key": "C", "topic": "Dampak Perubahan Sosial", "fixed": false}, {"text": "Penggunaan teknologi pertanian berhasil meningkatkan hasil panen dan mengurangi waktu kerja petani. Namun, penggunaan mesin dan bahan produksi tertentu secara berlebihan dapat meningkatkan pencemaran lingkungan. Analisis yang tepat terhadap fenomena tersebut adalah ....", "options": ["perubahan teknologi hanya membawa dampak positif", "perubahan sosial tidak berkaitan dengan lingkungan", "kemajuan teknologi dapat meningkatkan efisiensi sekaligus menimbulkan pencemaran", "pencemaran merupakan dampak perubahan jumlah penduduk", "teknologi selalu menyebabkan regress"], "key": "C", "topic": "Dampak Perubahan Sosial", "fixed": false}, {"text": "Sebuah masyarakat yang dahulu hidup dengan sistem ekonomi sederhana mulai mengembangkan pembagian kerja, menggunakan teknologi, membentuk organisasi yang lebih kompleks, dan mengembangkan lembaga sosial baru. Jika dianalisis menggunakan teori evolusi, perubahan tersebut menunjukkan ....", "options": ["masyarakat berkembang melalui pertentangan antarkelompok", "masyarakat mengalami perubahan secara bertahap dari bentuk sederhana menuju kompleks", "masyarakat mengalami kemunduran setelah mencapai kejayaan", "masyarakat bergerak dalam arah yang selalu berulang", "masyarakat berubah hanya karena pengaruh budaya asing"], "key": "B", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Di sebuah daerah, kelompok masyarakat berpenghasilan rendah menuntut pembagian lahan yang lebih adil. Mereka menganggap kelompok kaya telah menguasai sebagian besar sumber daya. Konflik tersebut kemudian mendorong perubahan kebijakan pemerintah. Fenomena tersebut sesuai dengan ....", "options": ["teori evolusi", "teori siklus", "teori konflik", "teori modernisasi", "teori linier"], "key": "C", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Sebuah peradaban mengalami perkembangan pesat, mencapai masa kejayaan, kemudian mengalami kemunduran akibat berbagai persoalan internal. Setelah beberapa waktu, muncul peradaban baru dengan pola perkembangan serupa. Teori yang paling tepat menjelaskan fenomena tersebut adalah ....", "options": ["teori linier", "teori modernisasi", "teori konflik", "teori siklus", "teori evolusi"], "key": "D", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Masyarakat di suatu daerah mulai meninggalkan sistem produksi tradisional dan beralih menggunakan teknologi modern. Perubahan tersebut didukung oleh peningkatan pendidikan, perkembangan industri, dan pola pikir yang lebih rasional. Fenomena tersebut paling sesuai dengan ....", "options": ["teori modernisasi", "teori konflik", "teori siklus", "teori kemunduran", "teori pertentangan kelas"], "key": "A", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Sebuah masyarakat mengalami perubahan dari pola kehidupan sederhana menuju sistem sosial yang semakin kompleks. Perubahan tersebut dipandang bergerak ke satu arah, bukan kembali pada keadaan awal. Teori yang paling tepat digunakan untuk menganalisis fenomena tersebut adalah ....", "options": ["teori siklus", "teori linier", "teori konflik", "teori pertukaran", "teori interaksi"], "key": "B", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Seorang peneliti mengamati perkembangan sebuah kota. Ia menemukan bahwa pertumbuhan industri dan teknologi tidak hanya disebabkan oleh perkembangan pengetahuan, tetapi juga karena pertentangan antara pemilik modal dan pekerja mengenai pembagian keuntungan. Jika peneliti ingin menjelaskan perubahan berdasarkan ketidakadilan dan perebutan sumber daya, teori yang harus digunakan adalah ....", "options": ["teori evolusi", "teori modernisasi", "teori siklus", "teori konflik", "teori linier"], "key": "D", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Perhatikan pernyataan berikut!\n1. Perubahan berlangsung secara bertahap.\n2. Perubahan bergerak dari sederhana menuju kompleks.\n3. Masyarakat mengalami kelahiran, kejayaan, dan kemunduran.\n4. Perubahan disebabkan oleh pertentangan kepentingan.\nPasangan pernyataan yang paling tepat menggambarkan teori evolusi dan teori siklus secara berurutan adalah ....", "options": ["1 dan 2", "1 dan 3", "2 dan 4", "3 dan 4", "4 dan 1"], "key": "B", "topic": "Teori-Teori Perubahan Sosial", "fixed": true}, {"text": "Dua peneliti mengamati perubahan masyarakat yang sama. Peneliti pertama berpendapat bahwa masyarakat bergerak dari bentuk sederhana menuju bentuk kompleks dalam satu arah. Peneliti kedua berpendapat bahwa masyarakat dapat mengalami kemajuan, kejayaan, kemudian kemunduran. Perbedaan teori yang digunakan kedua peneliti tersebut adalah ....", "options": ["teori konflik dan modernisasi", "teori siklus dan konflik", "teori linier dan siklus", "teori evolusi dan konflik", "teori modernisasi dan evolusi"], "key": "C", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Sebuah masyarakat mulai memanfaatkan pendidikan, ilmu pengetahuan, teknologi, dan industri untuk meningkatkan kualitas kehidupannya. Perubahan pola pikir dari tradisional menuju rasional menjadi bagian penting dalam proses tersebut. Berdasarkan teori perubahan sosial, fenomena ini menunjukkan ....", "options": ["teori konflik", "teori siklus", "teori modernisasi", "teori kemunduran", "teori pertentangan"], "key": "C", "topic": "Teori-Teori Perubahan Sosial", "fixed": false}, {"text": "Masyarakat di sebuah wilayah masih mengandalkan pertanian tradisional. Sebagian besar kegiatan ekonomi dilakukan dengan alat sederhana, teknologi terbatas, dan hasil produksi hanya untuk memenuhi kebutuhan sehari-hari. Berdasarkan tahapan modernisasi Rostow, masyarakat tersebut berada pada tahap ....", "options": ["prasyarat lepas landas", "lepas landas", "menuju kedewasaan", "konsumsi massa tinggi", "masyarakat tradisional"], "key": "E", "topic": "Tahapan Modernisasi Menurut Walt W. Rostow", "fixed": false}, {"text": "Pemerintah sebuah daerah mulai membangun jalan, memperluas akses pendidikan, menyediakan fasilitas perbankan, dan mendorong investasi. Industri belum berkembang pesat, tetapi berbagai persiapan menuju pertumbuhan ekonomi mulai dilakukan. Tahapan modernisasi yang sesuai adalah ....", "options": ["masyarakat tradisional", "prasyarat lepas landas", "lepas landas", "menuju kedewasaan", "konsumsi massa tinggi"], "key": "B", "topic": "Tahapan Modernisasi Menurut Walt W. Rostow", "fixed": false}, {"text": "Sebuah negara mengalami pertumbuhan industri secara cepat. Pabrik-pabrik baru dibangun, investasi meningkat, dan kegiatan produksi berkembang pesat sehingga perekonomian mengalami pertumbuhan yang signifikan. Berdasarkan teori Rostow, negara tersebut berada pada tahap ....", "options": ["masyarakat tradisional", "prasyarat lepas landas", "lepas landas (take-off)", "menuju kedewasaan", "konsumsi massa tinggi"], "key": "C", "topic": "Tahapan Modernisasi Menurut Walt W. Rostow", "fixed": false}, {"text": "Sebuah negara telah memiliki industri yang berkembang dan teknologi yang semakin maju. Kegiatan ekonominya tidak hanya bergantung pada satu sektor, tetapi sudah berkembang ke berbagai bidang seperti manufaktur, transportasi, komunikasi, dan jasa. Tahapan modernisasi yang tepat adalah ....", "options": ["masyarakat tradisional", "prasyarat lepas landas", "lepas landas", "menuju kedewasaan", "konsumsi massa tinggi"], "key": "D", "topic": "Tahapan Modernisasi Menurut Walt W. Rostow", "fixed": false}, {"text": "Masyarakat di sebuah negara memiliki daya beli yang tinggi. Sebagian besar penduduk mampu membeli berbagai barang kebutuhan, kendaraan, peralatan elektronik, dan menggunakan beragam layanan jasa. Kondisi tersebut menggambarkan tahap ....", "options": ["masyarakat tradisional", "prasyarat lepas landas", "lepas landas", "menuju kedewasaan", "konsumsi massa tinggi"], "key": "E", "topic": "Tahapan Modernisasi Menurut Walt W. Rostow", "fixed": false}, {"text": "Perhatikan perkembangan sebuah negara berikut!\n- Tahap I: Masyarakat masih menggunakan teknologi sederhana.\n- Tahap II: Pemerintah mulai membangun infrastruktur dan memperluas pendidikan.\n- Tahap III: Industri berkembang pesat dan investasi meningkat.\nUrutan tahapan modernisasi Rostow yang tepat adalah ....", "options": ["masyarakat tradisional – lepas landas – prasyarat lepas landas", "prasyarat lepas landas – masyarakat tradisional – lepas landas", "masyarakat tradisional – prasyarat lepas landas – lepas landas", "lepas landas – menuju kedewasaan – konsumsi massa tinggi", "masyarakat tradisional – menuju kedewasaan – konsumsi massa tinggi"], "key": "C", "topic": "Tahapan Modernisasi Menurut Walt W. Rostow", "fixed": true}, {"text": "Seorang siswa menggunakan media sosial untuk mencari informasi pembelajaran. Ia menemukan berbagai informasi yang bermanfaat, tetapi juga menemukan berita yang belum jelas kebenarannya. Sikap paling tepat yang harus dilakukan siswa tersebut adalah ....", "options": ["menyebarkan semua informasi agar orang lain mengetahui", "menolak seluruh informasi yang berasal dari internet", "menerima informasi yang paling populer tanpa pemeriksaan", "bersikap kritis dengan memeriksa kebenaran informasi sebelum menggunakannya", "mengikuti semua pendapat pengguna media sosial"], "key": "D", "topic": "Sikap Menghadapi Perubahan Sosial dan Analisis Terpadu", "fixed": false}, {"text": "Sebuah desa mulai mengembangkan pariwisata dengan memanfaatkan teknologi digital. Kunjungan wisatawan meningkat dan pendapatan masyarakat bertambah. Namun, sebagian masyarakat mulai meninggalkan kesenian tradisional karena dianggap tidak modern. Kebijakan yang paling tepat untuk menghadapi perubahan tersebut adalah ....", "options": ["menghentikan seluruh kegiatan pariwisata agar budaya tidak berubah", "mengganti seluruh budaya lokal dengan budaya modern", "mengembangkan pariwisata sekaligus melestarikan budaya lokal", "menolak penggunaan teknologi dalam kegiatan ekonomi", "membatasi seluruh interaksi masyarakat dengan wisatawan"], "key": "C", "topic": "Sikap Menghadapi Perubahan Sosial dan Analisis Terpadu", "fixed": false}, {"text": "Sebuah daerah mengalami perubahan sosial akibat masuknya industri modern. Perubahan tersebut meningkatkan kesempatan kerja, mempercepat produksi, dan mendorong pembangunan infrastruktur. Namun, muncul pula pencemaran lingkungan, kesenjangan ekonomi, serta pekerja yang kehilangan pekerjaan karena otomatisasi.\nBerdasarkan fenomena tersebut, kesimpulan dan sikap yang paling tepat adalah ....", "options": ["industrialisasi harus ditolak karena seluruh perubahan sosial membawa dampak negatif", "industrialisasi harus diterima sepenuhnya karena selalu meningkatkan kesejahteraan masyarakat", "perubahan sosial selalu menghasilkan progress sehingga dampak negatif dapat diabaikan", "perubahan sosial perlu disikapi secara terbuka, kritis, selektif, dan adaptif agar manfaatnya dapat diperoleh serta dampak negatifnya diminimalkan", "masyarakat sebaiknya mempertahankan seluruh pola kehidupan lama tanpa menyesuaikan perkembangan zaman"], "key": "D", "topic": "Sikap Menghadapi Perubahan Sosial dan Analisis Terpadu", "fixed": false}];
+const LETTERS = ['A','B','C','D','E'];
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const pad2 = n => String(n).padStart(2, '0');
+
+const ICONS = {
+ home:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
+ file:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+ eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+ logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/>',
+ edit:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ check:'<path d="M20 6L9 17l-5-5"/>',
+ flag:'<path d="M4 22V4M4 4h13l-2 4 2 4H4"/>',
+ alert:'<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+ user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ left:'<path d="M15 18l-6-6 6-6"/>', right:'<path d="M9 18l6-6-6-6"/>',
+ x:'<path d="M18 6L6 18M6 6l12 12"/>', up:'<path d="M18 15l-6-6-6 6"/>', down:'<path d="M6 9l6 6 6-6"/>',
+ wifi:'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 20h.01M2 9a15 15 0 0 1 20 0"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+
+/* ---------- penyimpanan aman ---------- */
+const LS = {
+  mem:{},
+  get(k){ try{ const v=localStorage.getItem(k); return v==null ? (this.mem[k] ?? null) : v; }catch(e){ return this.mem[k] ?? null; } },
+  set(k,v){ this.mem[k]=v; try{ localStorage.setItem(k,v); }catch(e){} },
+  del(k){ delete this.mem[k]; try{ localStorage.removeItem(k); }catch(e){} }
+};
+const SS = {
+  mem:{},
+  get(k){ try{ const v=sessionStorage.getItem(k); return v==null ? (this.mem[k] ?? null) : v; }catch(e){ return this.mem[k] ?? null; } },
+  set(k,v){ this.mem[k]=v; try{ sessionStorage.setItem(k,v); }catch(e){} },
+  del(k){ delete this.mem[k]; try{ sessionStorage.removeItem(k); }catch(e){} }
+};
+const jget = (store,k,d) => { try{ const v=store.get(k); return v? JSON.parse(v) : d; }catch(e){ return d; } };
+const DBK='seg:db:v1', KEYK='seg:keys:v1', SESK='seg:sess:v1';
+
+/* ---------- konstanta kejadian ---------- */
+const EV = {
+  mulai:['Ujian dimulai'], lanjut:['Melanjutkan ujian'],
+  tab_hidden:['Berpindah tab atau jendela',1], tab_visible:['Kembali ke halaman ujian'],
+  window_blur:['Meninggalkan halaman ujian (jendela tidak aktif)',1],
+  page_leave:['Menutup atau memuat ulang halaman ujian',1],
+  fs_exit:['Keluar dari mode layar penuh',1], fs_enter:['Masuk mode layar penuh'],
+  fs_unavailable:['Layar penuh tidak tersedia di perangkat ini'],
+  warning:['Peringatan terakhir ditampilkan ke siswa'],
+  offline:['Koneksi terputus, jawaban disimpan lokal'], online:['Koneksi kembali, sinkronisasi dilakukan'],
+  submit:['Siswa mengumpulkan jawaban'], auto_submit:['Waktu habis, jawaban dikumpulkan otomatis'],
+  force_submit:['Dikumpulkan oleh guru'], auto_end:['Ujian diakhiri otomatis (kejadian setelah peringatan terakhir)'], late_sync:['Jawaban lokal disinkronkan setelah waktu habis']
+};
+const COUNT_KEY = { tab_hidden:'tab', window_blur:'leave', page_leave:'leave', fs_exit:'fs' };
+const activity = c => (c.tab||0)+(c.fs||0)+(c.leave||0);
+const levelOf = c => { const n=activity(c); return n===0?0:(n<=2?1:2); };
+const LV = [['p-ok','Tidak ada catatan','d-ok'],['p-warn','Perlu dilihat','d-warn'],['p-bad','Perlu ditinjau','d-bad']];
+const lvPill = c => { const l=levelOf(c); return `<span class="pill ${LV[l][0]}"><i></i>${LV[l][1]}</span>`; };
+
+/* =====================================================================
+   SERVER (simulasi backend)
+   ===================================================================== */
+const TEACHERS = [{ user:'guru', pass:'guru123', name:'Guru Sosiologi' }];
+const INCIDENT_WINDOW = 4000;   // kejadian beruntun dalam 4 detik dianggap satu insiden
+const GRACE = 2500;      // toleransi ms untuk latensi jaringan
+const E = (code,msg) => { const e=new Error(msg); e.code=code; return e; };
+
+function seedDB(){
+  const qs = SEED_Q.map((q,i)=>({ id:'q'+(i+1), text:q.text, options:q.options, fixed:!!q.fixed, topic:q.topic }));
+  const keys = { ex1:{} }; SEED_Q.forEach((q,i)=>{ keys.ex1['q'+(i+1)] = q.key; });
+  LS.set(KEYK, JSON.stringify(keys));
+  return { exams:[{ id:'ex1', code:'SOSIO-XII', name:'Ujian Akhir Semester Sosiologi', subject:'Sosiologi', kelas:'XII',
+    durationMin:90, schedStart:'', schedEnd:'', shuffleQ:true, shuffleOpt:true, questionCount:0, maxAttempts:1, showResult:true,
+    status:'open', createdAt:Date.now(), questions:qs }], attempts:[], grants:{} };
+}
+function loadDB(){ let d = jget(LS,DBK,null); if(!d){ d=seedDB(); LS.set(DBK, JSON.stringify(d)); } return d; }
+const saveDB = d => LS.set(DBK, JSON.stringify(d));
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+const Server = {
+  now(){ return Date.now(); },
+  _keys(){ return jget(LS,KEYK,{}); },
+  _auth(token, role){
+    const s = jget(LS,SESK,{})[token];
+    if(!s || s.role!==role) throw E(403,'Akses ditolak untuk peran ini.');
+    return s;
+  },
+  _grade(db, a){
+    const keys = this._keys()[a.examId] || {};
+    let c=0, w=0, u=0;
+    a.order.forEach(q => { const v=a.answers[q]; if(!v) u++; else if(v===keys[q]) c++; else w++; });
+    const total=a.order.length;
+    a.correct=c; a.wrong=w; a.unanswered=u; a.score = total? Math.round(c/total*1000)/10 : 0;
+  },
+  _finalize(db, a, status, at){
+    a.status = status; a.submittedAt = Math.min(at, a.deadline); this._grade(db,a);
+  },
+  _sweep(db){
+    const now=this.now(); let ch=false;
+    db.attempts.forEach(a => { if(a.status==='berlangsung' && now>a.deadline){
+      this._finalize(db,a,'waktu_habis',a.deadline); a.events.push({t:a.deadline,type:'auto_submit'}); ch=true; } });
+    if(ch) saveDB(db);
+  },
+  _ev(a, type, t, detail){
+    a.events.push({ t, type, d:detail||null });
+    const k = COUNT_KEY[type];
+    if(k){ a.counts[k]=(a.counts[k]||0)+1;
+      if(!a.firstInc) a.firstInc=t; else if(t-a.firstInc>INCIDENT_WINDOW && a.status==='berlangsung') a.terminate=true; }
+    if(type==='warning') a.counts.warn = Math.max(1,a.counts.warn||0);   // peringatan hanya satu kali
+  },
+  _session(role, extra){
+    const all=jget(LS,SESK,{}); const t=uid()+uid(); all[t]=Object.assign({role,at:Date.now()},extra); LS.set(SESK,JSON.stringify(all)); return t;
+  },
+
+  /* ----- autentikasi ----- */
+  async loginTeacher(user, pass){
+    const t = TEACHERS.find(x=>x.user===String(user).trim().toLowerCase() && x.pass===pass);
+    if(!t) throw E(401,'Nama pengguna atau kata sandi salah.');
+    return { token:this._session('teacher',{name:t.name}), name:t.name };
+  },
+  async joinExam({code, no, name}){
+    const db=loadDB(); this._sweep(db);
+    code=String(code||'').trim().toUpperCase(); no=String(no||'').trim(); name=String(name||'').trim();
+    if(!name||!no||!code) throw E(400,'Lengkapi nama, nomor peserta, dan kode ujian.');
+    const ex=db.exams.find(e=>e.code.toUpperCase()===code);
+    if(!ex) throw E(404,'Kode ujian tidak ditemukan. Periksa kembali kode dari guru.');
+    const other=db.attempts.find(a=>a.examId===ex.id && a.no===no && a.name.toLowerCase()!==name.toLowerCase());
+    if(other) throw E(409,'Nomor peserta ini sudah dipakai oleh peserta lain pada ujian ini.');
+    const token=this._session('student',{examId:ex.id,no,name});
+    return { token, lobby:this._lobby(db,ex,no) };
+  },
+  _lobby(db, ex, no){
+    const mine=db.attempts.filter(a=>a.examId===ex.id && a.no===no);
+    const active=mine.find(a=>a.status==='berlangsung');
+    const finished=mine.filter(a=>a.status!=='berlangsung');
+    const allowed=(ex.maxAttempts||1)+(db.grants[ex.id+'|'+no]||0);
+    const now=this.now();
+    let state='ready', msg='';
+    if(active) state='resume';
+    else if(ex.status!=='open'){ state='closed'; msg = ex.status==='draft' ? 'Ujian belum dibuka oleh guru.' : 'Ujian sudah ditutup oleh guru.'; }
+    else if(ex.schedStart && now<new Date(ex.schedStart).getTime()){ state='closed'; msg='Ujian belum dimulai. Jadwal: '+fmtDT(new Date(ex.schedStart).getTime())+'.'; }
+    else if(ex.schedEnd && now>new Date(ex.schedEnd).getTime()){ state='closed'; msg='Waktu pelaksanaan ujian sudah berakhir.'; }
+    else if(finished.length>=allowed){ state='done'; msg='Anda sudah mengerjakan ujian ini. Mengulang hanya dapat dilakukan dengan izin guru.'; }
+    const last=finished.sort((a,b)=>b.startedAt-a.startedAt)[0];
+    return { state, msg, serverNow:now, exam:{ name:ex.name, subject:ex.subject, kelas:ex.kelas, durationMin:ex.durationMin,
+      count: ex.questionCount>0 ? Math.min(ex.questionCount,ex.questions.length) : ex.questions.length, showResult:ex.showResult },
+      last: last ? this._result(ex,last) : null };
+  },
+
+  /* ----- siswa ----- */
+  async startAttempt(token){
+    const s=this._auth(token,'student'); const db=loadDB(); this._sweep(db);
+    const ex=db.exams.find(e=>e.id===s.examId); if(!ex) throw E(404,'Ujian tidak ditemukan.');
+    const lob=this._lobby(db,ex,s.no);
+    let a=db.attempts.find(x=>x.examId===ex.id && x.no===s.no && x.status==='berlangsung');
+    if(!a){
+      if(lob.state!=='ready') throw E(403, lob.msg||'Ujian tidak dapat dimulai.');
+      let ids=ex.questions.map(q=>q.id);
+      const n = ex.questionCount>0 ? Math.min(ex.questionCount,ids.length) : ids.length;
+      if(ex.shuffleQ) ids=shuffle(ids);
+      ids=ids.slice(0,n);
+      const optOrder={}; ids.forEach(id=>{ const q=ex.questions.find(x=>x.id===id);
+        optOrder[id] = (ex.shuffleOpt && !q.fixed) ? shuffle([0,1,2,3,4]) : [0,1,2,3,4]; });
+      const now=this.now();
+      a={ id:'a'+uid(), examId:ex.id, no:s.no, name:s.name, startedAt:now, deadline:now+ex.durationMin*60000, status:'berlangsung',
+          order:ids, optOrder, answers:{}, flags:{}, counts:{tab:0,fs:0,leave:0,warn:0}, events:[], lastSeen:now };
+      this._ev(a,'mulai',now); db.attempts.push(a);
+    } else { this._ev(a,'lanjut',this.now()); }
+    a.lastSeen=this.now(); saveDB(db);
+    return this._view(db,ex,a);
+  },
+  _view(db, ex, a){
+    const qs = a.order.map(id => { const q=ex.questions.find(x=>x.id===id);
+      return { id, text:q.text, options:a.optOrder[id].map(oi=>({ k:LETTERS[oi], text:q.options[oi] })) }; });
+    return { serverNow:this.now(), status:a.status, attemptId:a.id, startedAt:a.startedAt, deadline:a.deadline,
+      answers:a.answers, flags:a.flags, warned:(a.counts.warn||0)>0, firstInc:a.firstInc||null, questions:qs,
+      exam:{ name:ex.name, subject:ex.subject, showResult:ex.showResult }, student:{name:a.name,no:a.no},
+      result: a.status!=='berlangsung' ? this._result(ex,a) : null };
+  },
+  _result(ex,a){
+    return { correct:a.correct, wrong:a.wrong, unanswered:a.unanswered, total:a.order.length, score:a.score,
+      showScore:ex.showResult, startedAt:a.startedAt, submittedAt:a.submittedAt, status:a.status };
+  },
+  async sync(token, p){
+    const s=this._auth(token,'student'); const db=loadDB(); this._sweep(db);
+    const a=db.attempts.find(x=>x.id===p.attemptId && x.no===s.no && x.examId===s.examId);
+    if(!a) throw E(404,'Sesi ujian tidak ditemukan.');
+    const ex=db.exams.find(e=>e.id===a.examId); const now=this.now();
+    const live = a.status==='berlangsung';
+    const late = a.status==='waktu_habis';      // sinkronisasi susulan hanya untuk jawaban yang dibuat sebelum waktu habis
+    let changed=false, lateApplied=false;
+    (p.answers||[]).forEach(x=>{
+      if(!a.order.includes(x.q)) return;
+      if(!(x.a===null || LETTERS.includes(x.a))) return;
+      if(!(live || late)) return;
+      const t=Number(x.t)||0;
+      if(t>a.deadline+GRACE || t<a.startedAt-GRACE) return;
+      if(x.a===null) delete a.answers[x.q]; else a.answers[x.q]=x.a;
+      changed=true; if(late) lateApplied=true;
+    });
+    if(live && p.flags){ Object.keys(p.flags).forEach(q=>{ if(a.order.includes(q)){ if(p.flags[q]) a.flags[q]=1; else delete a.flags[q]; } }); }
+    (p.events||[]).slice(0,50).forEach(ev=>{
+      if(!EV[ev.type]) return;
+      const t=Math.min(Math.max(Number(ev.t)||now, a.startedAt), now);
+      if((a.status==='selesai'||a.status==='dihentikan') && ev.type!=='submit') return;
+      this._ev(a,ev.type,t,ev.d);
+    });
+    if(live && (a.terminate || (p.submit && p.submit.terminated))){
+      a.events.push({t:now,type:'auto_end'}); this._finalize(db,a,'dihentikan',now); a.terminate=false;
+    } else if(live && p.submit){
+      const t=Number(p.submit.t)||now;
+      if(t>a.deadline+GRACE){ this._finalize(db,a,'waktu_habis',a.deadline); a.events.push({t:a.deadline,type:'auto_submit'}); }
+      else { this._finalize(db,a,'selesai',Math.min(t,now)); a.events.push({t:a.submittedAt,type:p.submit.auto?'auto_submit':'submit'}); }
+    } else if(late && lateApplied){ this._grade(db,a); a.events.push({t:now,type:'late_sync'}); }
+    else if(live && changed){ }
+    a.lastSeen=now; saveDB(db);
+    return { serverNow:now, status:a.status, flags:a.flags, result:a.status!=='berlangsung'?this._result(ex,a):null };
+  },
+  async myStatus(token, attemptId){
+    return this.sync(token,{attemptId});
+  },
+
+  /* ----- guru ----- */
+  _teacher(token){ return this._auth(token,'teacher'); },
+  async overview(token){
+    this._teacher(token); const db=loadDB(); this._sweep(db);
+    return { exams:db.exams.length, active:db.attempts.filter(a=>a.status==='berlangsung').length,
+      done:db.attempts.filter(a=>a.status!=='berlangsung').length,
+      flagged:db.attempts.filter(a=>levelOf(a.counts)===2).length, feed:this._feed(db) };
+  },
+  _feed(db){
+    const out=[]; db.attempts.forEach(a=>{ const ex=db.exams.find(e=>e.id===a.examId);
+      a.events.forEach(ev=>{ if(COUNT_KEY[ev.type]||ev.type==='auto_end') out.push({ t:ev.t, type:ev.type, name:a.name, no:a.no, exam:ex?ex.name:'-', examId:a.examId, attemptId:a.id }); }); });
+    return out.sort((x,y)=>y.t-x.t).slice(0,40);
+  },
+  async listExams(token){
+    this._teacher(token); const db=loadDB(); this._sweep(db);
+    return db.exams.map(e=>({ ...e, questions:undefined, qCount:e.questions.length,
+      attempts:db.attempts.filter(a=>a.examId===e.id).length,
+      active:db.attempts.filter(a=>a.examId===e.id&&a.status==='berlangsung').length }));
+  },
+  async getExam(token,id){
+    this._teacher(token); const db=loadDB(); const ex=db.exams.find(e=>e.id===id); if(!ex) throw E(404,'Ujian tidak ditemukan.');
+    const k=this._keys()[id]||{};
+    return JSON.parse(JSON.stringify({ ...ex, questions:ex.questions.map(q=>({ ...q, key:k[q.id]||'' })) }));
+  },
+  async saveExam(token, d){
+    this._teacher(token); const db=loadDB(); const keys=this._keys();
+    const errs=[];
+    if(!String(d.name||'').trim()) errs.push('Nama ujian wajib diisi.');
+    if(!String(d.subject||'').trim()) errs.push('Mata pelajaran wajib diisi.');
+    if(!String(d.kelas||'').trim()) errs.push('Kelas wajib diisi.');
+    if(!(Number(d.durationMin)>=1 && Number(d.durationMin)<=600)) errs.push('Durasi harus 1 sampai 600 menit.');
+    if(!/^[A-Za-z0-9_-]{4,20}$/.test(String(d.code||''))) errs.push('Kode ujian 4 sampai 20 karakter (huruf, angka, - atau _).');
+    if(db.exams.some(e=>e.id!==d.id && e.code.toUpperCase()===String(d.code).toUpperCase())) errs.push('Kode ujian sudah dipakai ujian lain.');
+    if(d.schedStart && d.schedEnd && new Date(d.schedEnd)<=new Date(d.schedStart)) errs.push('Jadwal selesai harus setelah jadwal mulai.');
+    if(!d.questions.length) errs.push('Tambahkan minimal satu soal.');
+    d.questions.forEach((q,i)=>{
+      if(!q.text.trim()) errs.push(`Soal ${i+1}: teks pertanyaan kosong.`);
+      if(q.options.some(o=>!o.trim())) errs.push(`Soal ${i+1}: semua pilihan A sampai E harus diisi.`);
+      if(!LETTERS.includes(q.key)) errs.push(`Soal ${i+1}: kunci jawaban belum dipilih.`);
+    });
+    if(errs.length){ const e=E(422,errs.slice(0,8).join('\n')+(errs.length>8?`\n...dan ${errs.length-8} masalah lain.`:'')); throw e; }
+    const id=d.id||('ex'+uid());
+    const old=db.exams.find(e=>e.id===id);
+    const hasAttempts = old && db.attempts.some(a=>a.examId===id);
+    if(hasAttempts){ const keep=new Set(d.questions.map(q=>q.id)); if(old.questions.some(q=>!keep.has(q.id))) throw E(422,'Soal tidak dapat dihapus setelah ada siswa yang mengerjakan. Tutup ujian ini dan buat ujian baru, atau hapus data ujian terlebih dahulu.'); }
+    const qs=d.questions.map(q=>({ id:q.id||('q'+uid()), text:q.text.trim(), options:q.options.map(o=>o.trim()), fixed:!!q.fixed, topic:q.topic||'' }));
+    const k={}; d.questions.forEach((q,i)=>{ k[qs[i].id]=q.key; });
+    keys[id]=k; LS.set(KEYK,JSON.stringify(keys));
+    const rec={ id, code:d.code.toUpperCase(), name:d.name.trim(), subject:d.subject.trim(), kelas:d.kelas.trim(), durationMin:Number(d.durationMin),
+      schedStart:d.schedStart||'', schedEnd:d.schedEnd||'', shuffleQ:!!d.shuffleQ, shuffleOpt:!!d.shuffleOpt,
+      questionCount:Math.max(0,Number(d.questionCount)||0), maxAttempts:Math.max(1,Number(d.maxAttempts)||1), showResult:!!d.showResult,
+      status:old?old.status:'draft', createdAt:old?old.createdAt:Date.now(), questions:qs };
+    if(old) db.exams[db.exams.indexOf(old)]=rec; else db.exams.push(rec);
+    // jika kunci diubah setelah ada pengerjaan, nilai dihitung ulang agar konsisten
+    if(hasAttempts){ db.attempts.filter(a=>a.examId===id && a.status!=='berlangsung').forEach(a=>this._grade(db,a)); }
+    saveDB(db); return { id, regraded:!!hasAttempts };
+  },
+  async setStatus(token,id,status){
+    this._teacher(token); const db=loadDB(); const ex=db.exams.find(e=>e.id===id); if(!ex) throw E(404,'Ujian tidak ditemukan.');
+    if(!['draft','open','closed'].includes(status)) throw E(400,'Status tidak valid.');
+    ex.status=status; saveDB(db);
+  },
+  async deleteExam(token,id){
+    this._teacher(token); const db=loadDB();
+    db.exams=db.exams.filter(e=>e.id!==id); db.attempts=db.attempts.filter(a=>a.examId!==id);
+    const k=this._keys(); delete k[id]; LS.set(KEYK,JSON.stringify(k)); saveDB(db);
+  },
+  async listAttempts(token, examId){
+    this._teacher(token); const db=loadDB(); this._sweep(db);
+    const ex=db.exams.find(e=>e.id===examId);
+    return db.attempts.filter(a=>a.examId===examId).map(a=>({ id:a.id, no:a.no, name:a.name, status:a.status, startedAt:a.startedAt,
+      deadline:a.deadline, submittedAt:a.submittedAt||null, counts:a.counts, correct:a.correct, wrong:a.wrong, unanswered:a.unanswered,
+      score:a.score, answered:Object.keys(a.answers).length, total:a.order.length, lastSeen:a.lastSeen,
+      allowed:(ex.maxAttempts||1)+(db.grants[ex.id+'|'+a.no]||0) })).sort((x,y)=>x.no.localeCompare(y.no,undefined,{numeric:true}));
+  },
+  async getAttempt(token,id){
+    this._teacher(token); const db=loadDB(); const a=db.attempts.find(x=>x.id===id); if(!a) throw E(404,'Data tidak ditemukan.');
+    return JSON.parse(JSON.stringify({ id:a.id, no:a.no, name:a.name, status:a.status, startedAt:a.startedAt, submittedAt:a.submittedAt,
+      counts:a.counts, score:a.score, correct:a.correct, wrong:a.wrong, unanswered:a.unanswered, total:a.order.length, events:a.events }));
+  },
+  async forceSubmit(token,id){
+    this._teacher(token); const db=loadDB(); const a=db.attempts.find(x=>x.id===id);
+    if(a && a.status==='berlangsung'){ const t=this.now(); this._finalize(db,a,'selesai',t); a.events.push({t,type:'force_submit'}); saveDB(db); }
+  },
+  async grantRetake(token,examId,no){
+    this._teacher(token); const db=loadDB(); const k=examId+'|'+no; db.grants[k]=(db.grants[k]||0)+1; saveDB(db);
+  }
+};
+
+/* =====================================================================
+   UTIL TAMPILAN
+   ===================================================================== */
+const fmtT = ms => { const d=new Date(ms); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`; };
+const fmtDT = ms => { const d=new Date(ms); return `${pad2(d.getDate())}/${pad2(d.getMonth()+1)}/${d.getFullYear()} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const fmtCD = ms => { ms=Math.max(0,ms); const s=Math.ceil(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+':'+pad2(m):pad2(m))+':'+pad2(s%60); };
+const fmtDur = ms => { const m=Math.round(ms/60000); return m<1?'< 1 menit':m+' menit'; };
+const fmtScore = n => n==null?'-':(Number.isInteger(n)?String(n):n.toFixed(1));
+const statusLabel = { dihentikan:['p-bad','Diakhiri otomatis'], berlangsung:['p-info','Mengerjakan'], selesai:['p-ok','Selesai'], waktu_habis:['p-warn','Waktu habis'] };
+const statusPill = s => `<span class="pill ${statusLabel[s][0]}">${statusLabel[s][1]}</span>`;
+
+function toast(msg, kind){
+  const el=document.createElement('div'); el.className='toast'+(kind==='warn'?' warn':'');
+  el.innerHTML=(kind==='warn'?ic('alert'):ic('check'))+`<span>${esc(msg)}</span>`;
+  $('#toasts').appendChild(el); setTimeout(()=>el.remove(), 5200);
+}
+function modal(html, wide, cls){
+  $('#mroot').innerHTML=`<div class="overlay" id="ov"><div class="modal ${wide?'wide':''} ${cls||''}" role="dialog" aria-modal="true">${html}</div></div>`;
+}
+const closeModal = () => { $('#mroot').innerHTML=''; };
+async function copyText(t){
+  try{ await navigator.clipboard.writeText(t); toast('Tersalin ke clipboard.'); return true; }
+  catch(e){ const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(_){} ta.remove(); toast(ok?'Tersalin ke clipboard.':'Gagal menyalin. Blok teks lalu salin manual.', ok?undefined:'warn'); return ok; }
+}
+const themeInit = () => { const t=LS.get('seg:theme'); if(t) document.documentElement.setAttribute('data-theme',t); };
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const nx=cur==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',nx); LS.set('seg:theme',nx);
+}
+
+/* =====================================================================
+   STATE APLIKASI
+   ===================================================================== */
+const S = { fv:{}, role:null, token:null, name:'', view:'login', loginTab:'siswa', loginErr:'', notifT:Date.now(),
+  exams:[], monExam:null, resExam:null, draft:null, edTab:'set', stu:null };
+
+function setSession(role, token, extra){ S.role=role; S.token=token; Object.assign(S,extra||{}); SS.set('seg:tok', JSON.stringify({role,token,extra:extra||{}})); }
+function clearSession(){ S.role=null; S.token=null; SS.del('seg:tok'); }
+
+/* =====================================================================
+   HALAMAN LOGIN
+   ===================================================================== */
+function viewLogin(){
+  const g = S.loginTab==='guru';
+  return `<div class="login">
+  <section class="login-l">
+    <div class="brand"><span class="logo">${ic('shield')}</span><span>Smart Exam Guard</span></div>
+    <div><p style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px">Ujian Akhir Semester · Sosiologi Kelas XII</p><h1>Ujian digital dengan pemantauan yang adil.</h1>
+      <p style="margin-top:14px">Platform ujian pilihan ganda untuk guru SMA. Aktivitas seperti pindah tab dan keluar layar penuh dicatat dengan waktu dan jenisnya. Satu peringatan diberikan, kejadian berikutnya mengakhiri ujian secara otomatis.</p></div>
+    <ul class="feat">
+      <li>${ic('check')}<span>Jawaban tersimpan otomatis dan tetap aman saat koneksi terputus.</span></li>
+      <li>${ic('check')}<span>Timer mengikuti waktu server, nilai dihitung otomatis.</span></li>
+      <li>${ic('check')}<span>Tanpa kamera dan mikrofon. Siswa diberi tahu apa saja yang dicatat.</span></li>
+    </ul>
+  </section>
+  <section class="login-r"><div class="login-card card pad">
+    <div><h2 style="font-size:22px;font-weight:800">Masuk</h2><p class="muted">Pilih jenis akses Anda.</p></div>
+    <div class="seg" role="tablist"><button data-act="ltab" data-v="siswa" class="${g?'':'on'}">Siswa</button><button data-act="ltab" data-v="guru" class="${g?'on':''}">Guru</button></div>
+    ${g ? `<form class="form" id="f-guru" autocomplete="off">
+        <label class="fl">Nama pengguna<input id="l-user" required autocomplete="username" value="${esc(S.fv.user||'')}"></label>
+        <label class="fl">Kata sandi<input id="l-pass" type="password" required autocomplete="current-password"></label>
+        ${S.loginErr?`<div class="err">${esc(S.loginErr)}</div>`:''}
+        <button class="btn pri" type="submit">Masuk sebagai Guru</button>
+        <div class="hint">Gunakan akun guru yang diberikan oleh sekolah.</div>
+      </form>` : `<form class="form" id="f-siswa" autocomplete="off">
+        <label class="fl">Nama lengkap<input id="l-name" required placeholder="Contoh: Ayu Lestari" value="${esc(S.fv.name||'')}"></label>
+        <label class="fl">Nomor peserta<input id="l-no" required placeholder="Contoh: 12-001" value="${esc(S.fv.no||'')}"></label>
+        <label class="fl">Kode ujian<input id="l-code" required placeholder="Kode dari guru" style="text-transform:uppercase" value="${esc(S.fv.code||'')}"></label>
+        ${S.loginErr?`<div class="err">${esc(S.loginErr)}</div>`:''}
+        <button class="btn pri" type="submit">Lanjut</button>
+        <div class="hint">Masukkan kode ujian yang diberikan oleh guru.</div>
+      </form>`}
+  </div></section></div>`;
+}
+
+/* =====================================================================
+   GURU
+   ===================================================================== */
+const NAV = [['dash','Ringkasan','home'],['exams','Ujian','file'],['monitor','Pemantauan','eye'],['results','Hasil','chart'],['help','Panduan & Batasan','info']];
+async function viewTeacher(){
+  const ov = await Server.overview(S.token);
+  const nav = NAV.map(([k,l,i])=>`<button data-act="nav" data-v="${k}" class="${S.view===k||(S.view==='edit'&&k==='exams')?'on':''}">${ic(i)}<span>${l}</span>${k==='monitor'&&ov.active?`<span class="badge" id="b-act">${ov.active}</span>`:''}</button>`).join('');
+  return `<div class="shell">
+    <aside class="side">
+      <div class="brand"><span class="logo">${ic('shield')}</span><span>Exam Guard</span></div>
+      <nav class="nav">${nav}</nav>
+      <div class="side-foot"><div class="who">Masuk sebagai<br><b style="color:var(--on-navy)">${esc(S.name)}</b></div>
+        <button class="btn sm" data-act="theme" aria-label="Ganti tema">${ic('moon')}</button>
+        <button class="btn sm" data-act="logout">${ic('logout')}<span>Keluar</span></button></div>
+    </aside>
+    <main class="main" id="main">${await teacherBody(ov)}</main></div>`;
+}
+async function teacherBody(ov){
+  switch(S.view){
+    case 'dash': return await vDash(ov);
+    case 'exams': return await vExams();
+    case 'edit': return vEdit();
+    case 'monitor': return await vMonitor();
+    case 'results': return await vResults();
+    case 'help': return vHelp();
+  }
+  return '';
+}
+const feedItem = f => `<li><span class="dot d-warn"></span><div class="grow"><b>${esc(f.name)}</b> <span class="muted">(${esc(f.no)})</span><br>${esc(EV[f.type][0])}<br><span class="muted" style="font-size:12px">${fmtT(f.t)} · ${esc(f.exam)}</span></div></li>`;
+
+async function vDash(ov){
+  return `<div class="ph"><div><h2>Ringkasan</h2><p>Gambaran singkat ujian yang Anda kelola.</p></div>
+    <button class="btn pri" data-act="newExam">${ic('plus')}Buat ujian baru</button></div>
+    <div id="dash-live">${dashLive(ov)}</div>`;
+}
+function dashLive(ov){
+  return `<div class="stats">
+    <div class="card stat"><b>${ov.exams}</b><span>Ujian dibuat</span></div>
+    <div class="card stat"><b>${ov.active}</b><span>Sedang mengerjakan</span></div>
+    <div class="card stat"><b>${ov.done}</b><span>Jawaban terkumpul</span></div>
+    <div class="card stat ${ov.flagged?'bad':''}"><b>${ov.flagged}</b><span>Perlu ditinjau</span></div></div>
+    <div class="split"><div class="card pad"><h3 style="margin-bottom:6px">Mulai cepat</h3>
+      <ol class="rules"><li>Buka menu <b>Ujian</b>, periksa soal dan kunci jawaban, lalu tekan <b>Buka</b>.</li>
+      <li>Bagikan <b>kode ujian</b> kepada siswa (tombol salin ada di daftar ujian).</li><li>Pantau di menu <b>Pemantauan</b>. Hasil dan unduhan ada di menu <b>Hasil</b>.</li></ol>
+      <div class="note warn" style="margin-top:14px">${ic('alert')}<span>Catatan pindah tab dan layar penuh hanyalah indikator untuk ditinjau. Browser tidak dapat mendeteksi HP kedua, buku, atau bantuan orang lain.</span></div></div>
+      <div class="card pad"><h3>Catatan terbaru</h3>${ov.feed.length?`<ul class="feed" style="margin-top:8px">${ov.feed.slice(0,6).map(feedItem).join('')}</ul>`:'<p class="muted" style="margin-top:8px">Belum ada catatan aktivitas.</p>'}</div></div>`;
+}
+
+async function vExams(){
+  const ex = await Server.listExams(S.token); S.exams=ex;
+  const st = { draft:['p-mute','Draft'], open:['p-ok','Dibuka'], closed:['p-warn','Ditutup'] };
+  const cards = ex.map(e=>`<div class="card pad" style="display:grid;gap:10px">
+    <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="grow"><b style="font-size:15.5px">${esc(e.name)}</b><br><span class="muted" style="font-size:12.5px">${esc(e.subject)} · Kelas ${esc(e.kelas)}</span></div><span class="pill ${st[e.status][0]}">${st[e.status][1]}</span></div>
+    <div class="muted" style="font-size:13px">${e.qCount} soal${e.questionCount>0?` (tampil ${e.questionCount})`:''} · ${e.durationMin} menit · ${e.schedStart?fmtDT(new Date(e.schedStart).getTime())+(e.schedEnd?' s/d '+fmtDT(new Date(e.schedEnd).getTime()):''):'Kapan saja'}${e.active?` · <b>${e.active} sedang mengerjakan</b>`:''}</div>
+    <div class="row" style="gap:8px"><span class="muted" style="font-size:12.5px">Kode ujian</span><span class="code" title="Kode disembunyikan">••••••</span>
+      <button class="btn sm" data-act="copy" data-v="${esc(e.code)}" aria-label="Salin kode ujian">${ic('copy')}Salin</button></div>
+    <div class="row" style="gap:6px">
+      <button class="btn sm ${e.status==='open'?'':'pri'}" data-act="toggle" data-id="${e.id}">${e.status==='open'?'Tutup ujian':'Buka ujian'}</button>
+      <button class="btn sm" data-act="edit" data-id="${e.id}">${ic('edit')}Edit</button>
+      <button class="btn sm" data-act="goMon" data-id="${e.id}">${ic('eye')}Pantau</button>
+      <button class="btn sm" data-act="goRes" data-id="${e.id}">${ic('chart')}Hasil</button>
+      <button class="btn sm dng" data-act="delAsk" data-id="${e.id}" aria-label="Hapus">${ic('trash')}</button></div></div>`).join('');
+  return `<div class="ph"><div><h2>Ujian</h2><p>Buat, ubah, dan buka ujian untuk siswa.</p></div>
+    <button class="btn pri" data-act="newExam">${ic('plus')}Buat ujian baru</button></div>
+    ${ex.length?`<div style="display:grid;gap:12px">${cards}</div>`:'<div class="card empty">Belum ada ujian. Tekan "Buat ujian baru".</div>'}`;
+}
+
+/* ----- editor ujian ----- */
+const blankQ = () => ({ id:null, text:'', options:['','','','',''], key:'', fixed:false });
+const genCode = () => 'UJI-'+Math.random().toString(36).slice(2,6).toUpperCase();
+function newDraft(){ return { id:null, name:'', subject:'Sosiologi', kelas:'XII', durationMin:60, schedStart:'', schedEnd:'', code:genCode(),
+  shuffleQ:true, shuffleOpt:true, questionCount:0, maxAttempts:1, showResult:true, questions:[blankQ()] }; }
+function vEdit(){
+  const d=S.draft; const set=S.edTab==='set';
+  const body = set ? `<div class="card pad"><div class="fgrid">
+    <label class="fl">Nama ujian<input id="f-name" value="${esc(d.name)}" placeholder="Contoh: UAS Sosiologi Semester Ganjil"></label>
+    <label class="fl">Mata pelajaran<input id="f-subject" value="${esc(d.subject)}"></label>
+    <label class="fl">Kelas<input id="f-kelas" value="${esc(d.kelas)}"></label>
+    <label class="fl">Durasi pengerjaan (menit)<input id="f-dur" type="number" min="1" max="600" value="${esc(d.durationMin)}"></label>
+    <label class="fl">Jadwal mulai <small>(kosongkan = kapan saja)</small><input id="f-ss" type="datetime-local" value="${esc(d.schedStart)}"></label>
+    <label class="fl">Jadwal selesai <small>(batas waktu untuk mulai mengerjakan)</small><input id="f-se" type="datetime-local" value="${esc(d.schedEnd)}"></label>
+    <label class="fl">Kode ujian<div class="row" style="flex-wrap:nowrap;gap:6px"><input id="f-code" type="password" autocomplete="off" value="${esc(d.code)}"><button class="btn" type="button" data-act="gen">Acak</button></div></label>
+    <label class="fl">Jumlah soal ditampilkan <small>(0 = semua ${d.questions.length} soal)</small><input id="f-qc" type="number" min="0" value="${esc(d.questionCount)}"></label>
+    <label class="fl">Batas percobaan per siswa<input id="f-att" type="number" min="1" value="${esc(d.maxAttempts)}"></label></div>
+    <div style="display:grid;gap:10px;margin-top:18px">
+      <label class="chk"><input type="checkbox" id="f-sq" ${d.shuffleQ?'checked':''}><span>Acak urutan soal untuk setiap siswa</span></label>
+      <label class="chk"><input type="checkbox" id="f-so" ${d.shuffleOpt?'checked':''}><span>Acak urutan pilihan jawaban (soal bertanda "pilihan tetap" tidak diacak)</span></label>
+      <label class="chk"><input type="checkbox" id="f-sr" ${d.showResult?'checked':''}><span>Tampilkan nilai kepada siswa setelah mengumpulkan</span></label></div></div>`
+    : `<div class="row" style="margin-bottom:12px"><span class="muted grow">${d.questions.length} soal. Pilih kunci jawaban pada tiap soal (tombol bulat).</span>
+      <button class="btn" data-act="importQ">${ic('upload')}Impor dari teks</button><button class="btn pri" data-act="addQ">${ic('plus')}Tambah soal</button></div>
+      ${d.questions.map((q,i)=>`<div class="card qe" data-qi="${i}">
+        <div class="qe-h"><b>Soal ${i+1}</b><span class="grow"></span>
+          <label class="chk" style="font-size:12.5px"><input type="checkbox" class="q-fixed" ${q.fixed?'checked':''}>Pilihan tetap (tidak diacak)</label>
+          <button class="btn sm" data-act="qup" data-i="${i}" ${i===0?'disabled':''} aria-label="Naik">${ic('up')}</button>
+          <button class="btn sm" data-act="qdn" data-i="${i}" ${i===d.questions.length-1?'disabled':''} aria-label="Turun">${ic('down')}</button>
+          <button class="btn sm dng" data-act="qdel" data-i="${i}" aria-label="Hapus soal">${ic('trash')}</button></div>
+        <textarea class="q-text" placeholder="Tulis pertanyaan...">${esc(q.text)}</textarea>
+        ${LETTERS.map((L,k)=>`<div class="qo"><input type="radio" name="key${i}" class="q-key" value="${L}" ${q.key===L?'checked':''} aria-label="Kunci ${L}"><span class="lt">${L}</span><input class="q-opt" data-k="${k}" value="${esc(q.options[k])}" placeholder="Pilihan ${L}"></div>`).join('')}
+      </div>`).join('')}`;
+  return `<div class="ph"><div><h2>${d.id?'Edit ujian':'Ujian baru'}</h2><p>${d.id?'Perubahan kunci jawaban otomatis menghitung ulang nilai yang sudah terkumpul.':'Atur pengaturan dan tambahkan soal.'}</p></div>
+    <div class="row"><button class="btn" data-act="cancelEdit">Batal</button><button class="btn pri" data-act="saveEdit">${ic('check')}Simpan ujian</button></div></div>
+    <div class="tabs"><button class="${set?'on':''}" data-act="edtab" data-v="set">Pengaturan</button><button class="${set?'':'on'}" data-act="edtab" data-v="soal">Soal (${d.questions.length})</button></div>
+    ${body}`;
+}
+function readEditor(){
+  const d=S.draft; if(!d) return;
+  const v=id=>{ const e=$('#'+id); return e? (e.type==='checkbox'?e.checked:e.value) : undefined; };
+  if($('#f-name')){ Object.assign(d,{ name:v('f-name'), subject:v('f-subject'), kelas:v('f-kelas'), durationMin:v('f-dur'),
+    schedStart:v('f-ss'), schedEnd:v('f-se'), code:String(v('f-code')).toUpperCase(), questionCount:v('f-qc'), maxAttempts:v('f-att'),
+    shuffleQ:v('f-sq'), shuffleOpt:v('f-so'), showResult:v('f-sr') }); }
+  document.querySelectorAll('.qe').forEach(card=>{
+    const q=d.questions[+card.dataset.qi]; if(!q) return;
+    q.text=$('.q-text',card).value; q.fixed=$('.q-fixed',card).checked;
+    card.querySelectorAll('.q-opt').forEach(o=>{ q.options[+o.dataset.k]=o.value; });
+    const k=card.querySelector('.q-key:checked'); q.key=k?k.value:'';
+  });
+}
+function parseImport(txt){
+  const out=[]; let cur=null, afterKey=false;
+  const push=()=>{ if(cur && (cur.text.trim()||cur.options.some(Boolean))) out.push(cur); };
+  txt.split(/\r?\n/).forEach(raw=>{
+    const l=raw.trim(); if(!l) return;
+    let m;
+    if((m=l.match(/^(?:kunci|jawaban)\s*[:=]\s*([A-Ea-e])/i))){ if(cur) cur.key=m[1].toUpperCase(); afterKey=true; return; }
+    if((m=l.match(/^([A-Ea-e])[.)]\s+(.*)$/)) && cur && !afterKey){ cur.options[LETTERS.indexOf(m[1].toUpperCase())]=m[2]; return; }
+    if(!cur || afterKey){ push(); cur=blankQ(); afterKey=false; cur.text=l.replace(/^\d+[.)]\s*/,''); return; }
+    cur.text += (cur.text?'\n':'')+l;
+  });
+  push(); return out;
+}
+
+/* ----- pemantauan ----- */
+async function pickExam(key){
+  const list = S.exams.length?S.exams:await Server.listExams(S.token); S.exams=list;
+  if(!list.length) return null;
+  if(!S[key] || !list.some(e=>e.id===S[key])){
+    const open=list.find(e=>e.status==='open'); S[key]=(open||list[0]).id;
+  }
+  return list.find(e=>e.id===S[key]);
+}
+const examSelect = (id,cur) => `<select id="${id}" data-chg="${id}" style="max-width:340px">${S.exams.map(e=>`<option value="${e.id}" ${e.id===cur?'selected':''}>${esc(e.name)} </option>`).join('')}</select>`;
+
+async function vMonitor(){
+  S.exams = await Server.listExams(S.token); const ex=await pickExam('monExam');
+  if(!ex) return `<div class="ph"><div><h2>Pemantauan</h2></div></div><div class="card empty">Belum ada ujian.</div>`;
+  return `<div class="ph"><div><h2>Pemantauan</h2><p>Diperbarui otomatis setiap detik.</p></div>${examSelect('monSel',ex.id)}</div>
+    <div id="mon-live">${await monLive()}</div>`;
+}
+async function monLive(){
+  const id=S.monExam; const at=await Server.listAttempts(S.token,id); const ov=await Server.overview(S.token);
+  const now=Server.now();
+  const c=[0,0,0]; at.forEach(a=>c[levelOf(a.counts)]++);
+  const act=at.filter(a=>a.status==='berlangsung').length;
+  const feed=ov.feed.filter(f=>f.examId===id).slice(0,12);
+  const rows=at.map(a=>`<tr>
+    <td>${esc(a.no)}</td><td><b>${esc(a.name)}</b></td><td>${statusPill(a.status)}</td>
+    <td>${fmtT(a.startedAt)}</td>
+    <td class="num">${a.status==='berlangsung'?`<b>${fmtCD(a.deadline-now)}</b>`:'-'}</td>
+    <td class="num">${a.counts.tab}</td><td class="num">${a.counts.fs}</td><td class="num">${a.counts.warn}</td>
+    <td>${a.submittedAt?fmtT(a.submittedAt):'-'}</td><td>${lvPill(a.counts)}</td>
+    <td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="log" data-id="${a.id}">Log</button>
+      ${a.status==='berlangsung'?`<button class="btn sm dng" data-act="forceAsk" data-id="${a.id}">Kumpulkan</button>`:''}</div></td></tr>`).join('');
+  return `<div class="stats">
+      <div class="card stat"><b>${act}</b><span>Sedang mengerjakan</span></div>
+      <div class="card stat"><b style="color:var(--ok)">${c[0]}</b><span>Tidak ada catatan</span></div>
+      <div class="card stat"><b style="color:var(--warn)">${c[1]}</b><span>1 sampai 2 catatan</span></div>
+      <div class="card stat"><b style="color:var(--bad)">${c[2]}</b><span>3 catatan atau lebih</span></div></div>
+    <div style="display:grid;gap:18px"><div>${at.length?`<div class="tw"><table><thead><tr><th>No. peserta</th><th>Nama</th><th>Status</th><th>Mulai</th><th class="num">Sisa waktu</th><th class="num">Pindah tab</th><th class="num">Keluar layar penuh</th><th class="num">Peringatan</th><th>Dikumpulkan</th><th>Indikator</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="card empty">Belum ada siswa yang masuk. Bagikan kode ujian kepada siswa.</div>'}
+      <p class="muted" style="font-size:12.5px;margin-top:10px">Hijau: tidak ada aktivitas tercatat. Kuning: 1 atau 2 aktivitas. Merah: 3 atau lebih aktivitas yang perlu ditinjau. Siswa yang melanggar setelah peringatan terakhir berstatus "Diakhiri otomatis". Ini indikator, bukan bukti kecurangan.</p></div>
+      <div class="card pad"><h3>Notifikasi aktivitas</h3>${feed.length?`<ul class="feed" style="margin-top:6px;max-height:300px;overflow:auto">${feed.map(feedItem).join('')}</ul>`:'<p class="muted" style="margin-top:8px">Belum ada aktivitas yang tercatat.</p>'}</div></div>`;
+}
+
+/* ----- hasil ----- */
+async function vResults(){
+  S.exams = await Server.listExams(S.token); const ex=await pickExam('resExam');
+  if(!ex) return `<div class="ph"><div><h2>Hasil</h2></div></div><div class="card empty">Belum ada ujian.</div>`;
+  return `<div class="ph"><div><h2>Hasil ujian</h2><p>Nilai, durasi pengerjaan, dan catatan aktivitas.</p></div>${examSelect('resSel',ex.id)}</div>
+    <div id="res-live">${await resLive()}</div>`;
+}
+async function resLive(){
+  const at=await Server.listAttempts(S.token,S.resExam); const fin=at.filter(a=>a.status!=='berlangsung');
+  const sc=fin.map(a=>a.score); const avg=sc.length?sc.reduce((x,y)=>x+y,0)/sc.length:null;
+  const rows=at.map(a=>`<tr><td>${esc(a.no)}</td><td><b>${esc(a.name)}</b></td><td>${statusPill(a.status)}</td>
+    <td class="num"><b>${a.status==='berlangsung'?'-':fmtScore(a.score)}</b></td>
+    <td class="num">${a.status==='berlangsung'?'-':a.correct}</td><td class="num">${a.status==='berlangsung'?'-':a.wrong}</td><td class="num">${a.status==='berlangsung'?a.total-a.answered:a.unanswered}</td>
+    <td>${a.submittedAt?fmtDur(a.submittedAt-a.startedAt):'-'}</td><td>${a.submittedAt?fmtDT(a.submittedAt):'-'}</td>
+    <td class="num">${activity(a.counts)}</td><td>${lvPill(a.counts)}</td>
+    <td><div class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-act="log" data-id="${a.id}">Riwayat</button>
+      ${a.status!=='berlangsung'?`<button class="btn sm" data-act="retake" data-no="${esc(a.no)}" title="Izinkan satu percobaan tambahan">Izinkan ulang</button>`:''}</div></td></tr>`).join('');
+  return `<div class="stats">
+      <div class="card stat"><b>${fin.length}<span style="font-size:15px;font-weight:600;color:var(--muted)"> / ${at.length}</span></b><span>Sudah mengumpulkan</span></div>
+      <div class="card stat"><b>${avg==null?'-':fmtScore(Math.round(avg*10)/10)}</b><span>Rata-rata nilai</span></div>
+      <div class="card stat"><b>${sc.length?fmtScore(Math.max(...sc)):'-'}</b><span>Nilai tertinggi</span></div>
+      <div class="card stat"><b>${sc.length?fmtScore(Math.min(...sc)):'-'}</b><span>Nilai terendah</span></div></div>
+    <div class="row" style="margin-bottom:12px"><button class="btn pri" data-act="exp" data-v="xlsx" ${at.length?'':'disabled'}>${ic('download')}Unduh Excel (.xlsx)</button>
+      <button class="btn" data-act="exp" data-v="csv" ${at.length?'':'disabled'}>${ic('download')}Unduh CSV</button>
+      <button class="btn" data-act="exp" data-v="copy" ${at.length?'':'disabled'}>${ic('copy')}Salin sebagai CSV</button></div>
+    ${at.length?`<div class="tw"><table><thead><tr><th>No.</th><th>Nama</th><th>Status</th><th class="num">Nilai</th><th class="num">Benar</th><th class="num">Salah</th><th class="num">Kosong</th><th>Waktu pengerjaan</th><th>Dikumpulkan</th><th class="num">Aktivitas</th><th>Indikator</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="card empty">Belum ada peserta pada ujian ini.</div>'}`;
+}
+async function exportRows(){
+  const db=S.exams.find(e=>e.id===S.resExam); const at=await Server.listAttempts(S.token,S.resExam);
+  const head=['No. Peserta','Nama','Ujian','Mata Pelajaran','Kelas','Status','Waktu Mulai','Waktu Dikumpulkan','Durasi Pengerjaan (menit)','Benar','Salah','Kosong','Nilai','Pindah Tab','Keluar Layar Penuh','Tinggalkan Halaman','Peringatan','Indikator'];
+  const rows=at.map(a=>[a.no,a.name,db.name,db.subject,db.kelas,statusLabel[a.status][1],fmtDT(a.startedAt),a.submittedAt?fmtDT(a.submittedAt):'',
+    a.submittedAt?Math.round((a.submittedAt-a.startedAt)/600)/100:'',a.status==='berlangsung'?'':a.correct,a.status==='berlangsung'?'':a.wrong,a.status==='berlangsung'?'':a.unanswered,
+    a.status==='berlangsung'?'':a.score,a.counts.tab,a.counts.fs,a.counts.leave,a.counts.warn,LV[levelOf(a.counts)][1]]);
+  return { head, rows, name:'hasil-'+db.subject.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-kelas-'+db.kelas.toLowerCase().replace(/[^a-z0-9]+/g,'-') };
+}
+const toCSV = (head,rows) => '﻿'+[head,...rows].map(r=>r.map(c=>{ c=String(c??''); if(/^[=+\-@]/.test(c) && isNaN(Number(c))) c="'"+c; return /[",\n;]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c; }).join(',')).join('\r\n');
+async function saveFile(filename, data, mime, csvFallback){
+  let dl=null; try{ dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; }catch(e){}
+  if(dl){
+    try{ await dl.save({ filename, data }); toast('File disimpan: '+filename); return; }
+    catch(e){ if(e && e.code==='declined') return; }
+  } else if(!window.claude){
+    try{ const b=new Blob([data],{type:mime}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=filename; document.body.appendChild(a); a.click(); a.remove(); toast('Unduhan dimulai: '+filename); return; }catch(e){}
+  }
+  if(csvFallback){ modal(`<h3>Unduhan tidak tersedia di tampilan ini</h3><p class="muted">Salin data di bawah ini lalu tempel ke Excel atau Google Sheets, atau buka aplikasi sebagai file HTML untuk mengunduh langsung.</p>
+    <textarea id="csvbox" readonly style="min-height:200px;font-family:ui-monospace,monospace;font-size:12px">${esc(csvFallback)}</textarea>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeM">Tutup</button><button class="btn pri" data-act="copyBox">${ic('copy')}Salin</button></div>`, true); }
+}
+
+/* ----- log aktivitas ----- */
+async function showLog(id){
+  const a=await Server.getAttempt(S.token,id);
+  const evs=a.events.slice().sort((x,y)=>x.t-y.t);
+  modal(`<div class="row"><div class="grow"><h3>${esc(a.name)} <span class="muted" style="font-weight:500">(${esc(a.no)})</span></h3>
+    <p class="muted">${statusLabel[a.status][1]} · mulai ${fmtDT(a.startedAt)}${a.submittedAt?' · kumpul '+fmtDT(a.submittedAt):''}</p></div>${lvPill(a.counts)}</div>
+    <div class="rs"><div><b>${a.counts.tab}</b>Pindah tab</div><div><b>${a.counts.fs}</b>Keluar layar penuh</div><div><b>${a.counts.leave}</b>Tinggalkan halaman</div></div>
+    ${a.status!=='berlangsung'?`<p><b>Nilai ${fmtScore(a.score)}</b> · benar ${a.correct}, salah ${a.wrong}, kosong ${a.unanswered}</p>`:''}
+    <ul class="tl">${evs.map(e=>`<li><time>${fmtT(e.t)}</time><span class="${EV[e.type]&&EV[e.type][1]?'c':''}">${esc(EV[e.type]?EV[e.type][0]:e.type)}${e.d&&e.d.away?` (${e.d.away} detik)`:''}</span></li>`).join('')}</ul>
+    <div class="note">${ic('info')}<span>Catatan ini hanya indikator. Siswa dapat berpindah tab karena notifikasi sistem, koneksi, atau alasan lain. Tinjau dengan bijak sebelum mengambil keputusan.</span></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn pri" data-act="closeM">Tutup</button></div>`, true);
+}
+
+/* ----- panduan ----- */
+function vHelp(){
+  return `<div class="ph"><div><h2>Panduan & Batasan</h2><p>Baca sebelum menggunakan aplikasi untuk ujian sungguhan.</p></div></div>
+  <div class="prose">
+   <div class="note warn">${ic('alert')}<span><b>Aplikasi ini tidak dapat mencegah semua bentuk kecurangan.</b> Browser biasa tidak dapat mendeteksi penggunaan HP kedua, buku, kamera lain, atau bantuan orang di sekitar siswa. Deteksi pindah tab dan layar penuh hanya indikator untuk ditinjau guru, dan tidak boleh menjadi satu-satunya dasar sanksi.</span></div>
+   <h3>Apa yang dicatat</h3>
+   <ul><li>Berpindah tab atau jendela, meninggalkan halaman (jendela tidak aktif), memuat ulang atau menutup halaman.</li>
+   <li>Keluar dari mode layar penuh. Pada sebagian perangkat (misalnya iPhone) layar penuh tidak tersedia, dan kejadian ini tidak dapat dicatat.</li>
+   <li>Setiap catatan menyimpan jenis kejadian dan waktunya. Siswa menerima <b>satu kali</b> peringatan terakhir. Kejadian berikutnya (di luar jeda 4 detik setelah peringatan) <b>mengakhiri ujian secara otomatis</b> dan jawaban yang ada dikumpulkan dan dinilai.</li>
+   <li>Kamera dan mikrofon <b>tidak</b> digunakan. Fitur semacam itu hanya boleh ditambahkan dengan persetujuan eksplisit siswa dan orang tua.</li></ul>
+   <h3>Status versi demo ini</h3>
+   <ul><li>Semua data (ujian, jawaban, log) disimpan di <b>localStorage browser</b> yang sama. Siswa dan guru hanya dapat saling melihat jika memakai browser dan perangkat yang sama (misalnya dua tab).</li>
+   <li>Logika "server" (validasi waktu, penilaian, hak akses) sudah dipisahkan dalam objek <span class="code">Server</span>, dan kunci jawaban disimpan terpisah dari data yang dikirim ke siswa. Namun karena masih berjalan di browser, pengguna yang paham teknis tetap dapat membuka localStorage.</li>
+   <li>Timer memakai jam "server" yang dalam demo ini sama dengan jam perangkat.</li>
+</ul>
+   <h3>Yang perlu dihubungkan agar dipakai banyak siswa</h3>
+   <div class="tw"><table class="help-t"><thead><tr><th>Fungsi demo</th><th>Endpoint di server nyata</th><th>Catatan</th></tr></thead><tbody>
+    <tr><td>loginTeacher</td><td>POST /auth/login</td><td>Kata sandi di-hash (bcrypt/argon2), sesi dengan cookie httpOnly atau JWT berumur pendek.</td></tr>
+    <tr><td>joinExam</td><td>POST /exams/join</td><td>Cocokkan nomor peserta dengan daftar siswa yang diunggah guru, idealnya dengan PIN pribadi.</td></tr>
+    <tr><td>startAttempt</td><td>POST /attempts</td><td>Server menetapkan waktu mulai dan batas waktu, mengacak soal, lalu mengirim soal tanpa kunci.</td></tr>
+    <tr><td>sync</td><td>PUT /attempts/:id/answers</td><td>Idempoten. Tolak jawaban yang dibuat setelah batas waktu. Terima antrean jawaban offline dengan stempel waktu.</td></tr>
+    <tr><td>(events dalam sync)</td><td>POST /attempts/:id/events</td><td>Tabel hanya-tambah (append-only): jenis, waktu, id percobaan.</td></tr>
+    <tr><td>submit, _grade</td><td>POST /attempts/:id/submit</td><td>Penilaian di server memakai tabel answer_keys yang tidak pernah dikirim ke siswa.</td></tr>
+    <tr><td>listAttempts, overview</td><td>GET /exams/:id/live (WebSocket atau SSE)</td><td>Pemantauan real-time untuk guru. Batasi akses dengan peran.</td></tr>
+    <tr><td>export</td><td>GET /exams/:id/results.xlsx</td><td>Dibuat di server, hanya untuk guru pemilik ujian.</td></tr></tbody></table></div>
+   <p class="muted">Tumpukan yang disarankan: Node.js atau Python dengan PostgreSQL, atau layanan terkelola seperti Supabase atau Firebase dengan aturan akses per baris. Tabel utama: users, exams, questions, answer_keys, attempts, answers, events.</p>
+   <h3>Praktik yang disarankan untuk guru</h3>
+   <ul><li>Umumkan di awal apa yang dicatat dan bahwa catatan hanya dipakai untuk peninjauan.</li>
+   <li>Pengakhiran otomatis bisa terpicu hal yang tidak disengaja (notifikasi, panggilan masuk, layar penuh tertutup). Tinjau log, dan gunakan tombol "Izinkan ulang" di menu Hasil bila siswa perlu mengulang.</li>
+   <li>Lakukan uji coba dengan beberapa siswa sebelum ujian sungguhan.</li>
+   <li>Kombinasikan dengan soal berbasis penalaran (HOTS), acak soal dan pilihan, serta pengawasan langsung bila memungkinkan.</li>
+   <li>Kunci jawaban pada contoh soal ini disusun dari isi soal. Periksa kembali setiap kunci di menu Ujian sebelum dipakai.</li></ul>
+  </div>`;
+}
+
+/* =====================================================================
+   SISWA
+   ===================================================================== */
+const U = {  // runtime ujian siswa
+  v:null, loc:null, idx:0, offset:0, active:false, fsWanted:false, blurLogged:false, navOpen:false,
+  simOff:false, flushing:false, timers:[], lastSyncOK:true, finished:false, away:0
+};
+const locKey = () => 'seg:loc:'+U.v.attemptId;
+const saveLoc = () => LS.set(locKey(), JSON.stringify(U.loc));
+const online = () => navigator.onLine !== false && !U.simOff;
+const nowS = () => Date.now()+U.offset;
+
+function viewLobby(){
+  const L=S.stu.lobby, ex=L.exam;
+  const lastCard = L.last ? `<div class="card pad"><h3>Hasil terakhir Anda</h3>${L.last.showScore?`<p style="margin-top:6px">Nilai <b>${fmtScore(L.last.score)}</b> · benar ${L.last.correct}, salah ${L.last.wrong}, kosong ${L.last.unanswered}</p>`:'<p class="muted" style="margin-top:6px">Nilai akan disampaikan oleh guru.</p>'}</div>`:'';
+  const can = L.state==='ready'||L.state==='resume';
+  return `<div class="lobby">
+   <div class="brand" style="color:var(--ink)"><span class="logo">${ic('shield')}</span><span>Smart Exam Guard</span></div>
+   <div class="card pad" style="display:grid;gap:14px">
+     <div><p class="muted">Halo, ${esc(S.stu.name)} (${esc(S.stu.no)})</p><h2 style="font-size:23px;font-weight:800;margin-top:2px">${esc(ex.name)}</h2>
+       <p class="muted">${esc(ex.subject)} · Kelas ${esc(ex.kelas)} · ${ex.count} soal · ${ex.durationMin} menit</p></div>
+     ${L.msg?`<div class="note warn">${ic('alert')}<span>${esc(L.msg)}</span></div>`:''}
+     ${L.state==='resume'?`<div class="note">${ic('info')}<span>Anda memiliki ujian yang sedang berjalan. Waktu tetap berjalan sejak Anda mulai. Jawaban Anda tersimpan.</span></div>`:''}
+     ${can?`<div><h3 style="font-size:15px;margin-bottom:6px">Aturan dan pemantauan</h3><ul class="rules">
+       <li>Ujian berjalan dalam <b>mode layar penuh</b>. Tetap di halaman ujian sampai selesai.</li>
+       <li>Sistem <b>mencatat</b> waktu dan jenis kejadian ketika Anda berpindah tab atau jendela, meninggalkan halaman, atau keluar dari layar penuh.</li>
+       <li>Anda hanya menerima <b>satu kali peringatan</b>. Jika setelah itu sistem mendeteksi kejadian serupa lagi, <b>ujian Anda langsung diakhiri otomatis</b> dan jawaban yang ada dikumpulkan. Catatan tetap ditinjau oleh guru.</li>
+       <li><b>Kamera dan mikrofon tidak digunakan.</b></li>
+       <li>Jawaban tersimpan otomatis. Jika koneksi terputus, jawaban tetap tersimpan di perangkat dan dikirim ulang saat koneksi kembali.</li>
+       <li>Timer mengikuti waktu server. Ujian dikumpulkan otomatis saat waktu habis.</li></ul></div>
+       <label class="chk"><input type="checkbox" id="consent"><span>Saya sudah membaca aturan di atas dan setuju aktivitas ujian saya dicatat sesuai penjelasan tersebut.</span></label>`:''}
+     <div class="row"><button class="btn" data-act="stuOut">Kembali</button><span class="grow"></span>
+       ${can?`<button class="btn pri" id="startBtn" data-act="startExam" disabled>${L.state==='resume'?'Lanjutkan ujian':'Mulai ujian'}</button>`:''}</div>
+   </div>${lastCard}</div>`;
+}
+
+function answeredCount(){ return U.v.questions.filter(q=>U.loc.answers[q.id]).length; }
+function viewExam(){
+  const v=U.v, qs=v.questions, q=qs[U.idx], cur=U.loc.answers[q.id];
+  const flagged=!!U.loc.flags[q.id];
+  const grid=qs.map((x,i)=>`<button class="nb ${U.loc.answers[x.id]?'ans':''} ${U.loc.flags[x.id]?'fl':''} ${i===U.idx?'cur':''}" data-act="goQ" data-i="${i}" aria-label="Soal ${i+1}${U.loc.answers[x.id]?', sudah dijawab':', belum dijawab'}${U.loc.flags[x.id]?', ditandai':''}">${i+1}</button>`).join('');
+  const needFS = U.fsWanted && !document.fullscreenElement;
+  return `<div class="ex">
+   <header class="ex-top"><div class="t"><b>${esc(v.exam.name)}</b><span>${esc(v.exam.subject)} · ${esc(v.student.name)} (${esc(v.student.no)})</span></div>
+     <span class="sync" id="sync"></span><span class="timer" id="timer">--:--</span></header>
+   ${needFS?`<div class="banner" id="fsb">${ic('alert')}<span>Mode layar penuh nonaktif.</span><button class="btn sm" data-act="reFS">Aktifkan layar penuh</button></div>`:''}
+   <div class="ex-main">
+    <section class="card qcard">
+      <div class="qmeta"><b>Soal ${U.idx+1} dari ${qs.length}</b>
+        <button class="btn sm ${flagged?'pri':''}" data-act="flag">${ic('flag')}${flagged?'Ditandai untuk ditinjau':'Tandai untuk ditinjau'}</button></div>
+      <div class="qtext">${esc(q.text)}</div>
+      <div class="opts" role="radiogroup">${q.options.map((o,i)=>`<button class="opt ${cur===o.k?'sel':''}" role="radio" aria-checked="${cur===o.k}" data-act="ans" data-k="${o.k}"><span class="l">${LETTERS[i]}</span><span class="tx">${esc(o.text)}</span></button>`).join('')}</div>
+      ${cur?`<div><button class="btn sm" data-act="clr">Hapus jawaban</button></div>`:''}
+    </section>
+    <aside class="card qnav ${U.navOpen?'open':''}" id="qnav">
+      <div class="row"><b class="grow">Daftar soal</b><span class="muted" style="font-size:12.5px">${answeredCount()}/${qs.length} dijawab</span><button class="btn sm navtoggle" data-act="navClose" aria-label="Tutup">${ic('x')}</button></div>
+      <div class="ngrid">${grid}</div>
+      <div class="legend"><span><i class="a"></i>Sudah dijawab</span><span><i></i>Belum dijawab</span><span><i class="f"></i>Ditandai untuk ditinjau</span></div>
+      <button class="btn sm" data-act="simOff" style="justify-content:flex-start" title="Hanya untuk mencoba fitur simpan lokal">${ic('wifi')}${U.simOff?'Sambungkan kembali (uji demo)':'Putuskan koneksi (uji demo)'}</button>
+    </aside>
+   </div>
+   <footer class="ex-foot">
+     <button class="btn" data-act="prev" ${U.idx===0?'disabled':''}>${ic('left')}Sebelumnya</button>
+     <button class="btn navtoggle" data-act="navOpen">${ic('list')}Soal</button>
+     <button class="btn" data-act="next" ${U.idx===qs.length-1?'disabled':''}>Berikutnya${ic('right')}</button>
+     <button class="btn pri" data-act="submitAsk">${ic('check')}Kumpulkan</button>
+   </footer></div>`;
+}
+function viewResult(){
+  const r=U.v.result, pend=!r || !!U.loc.submit;
+  if(pend) return `<div class="lobby"><div class="card pad" style="display:grid;gap:14px;text-align:center">${ic('wifi')}<h2>Menunggu sinkronisasi</h2>
+    <p class="muted">Jawaban Anda sudah tersimpan di perangkat ini dan akan dikirim otomatis saat koneksi kembali. Jangan menutup halaman ini.</p>
+    <div class="row" style="justify-content:center"><button class="btn pri" data-act="retrySync">Coba kirim sekarang</button>${U.simOff?`<button class="btn" data-act="simOff">Sambungkan kembali (uji demo)</button>`:''}</div></div></div>`;
+  const auto = r.status==='waktu_habis', stopped = r.status==='dihentikan';
+  return `<div class="lobby"><div class="card pad" style="display:grid;gap:16px">
+    <div><p class="muted">${esc(U.v.student.name)} (${esc(U.v.student.no)})</p><h2 style="font-size:22px;font-weight:800">${stopped?'Ujian diakhiri otomatis':auto?'Waktu habis, jawaban dikumpulkan otomatis':'Jawaban berhasil dikumpulkan'}</h2><p class="muted">${esc(U.v.exam.name)}</p></div>
+    ${stopped?`<div class="note warn">${ic('alert')}<span>Sistem mendeteksi kejadian setelah peringatan terakhir. Jawaban yang sudah tersimpan dikumpulkan dan dinilai. Guru akan meninjau catatan aktivitas Anda.</span></div>`:''}
+    ${r.showScore?`<div><div class="score">${fmtScore(r.score)}</div><p class="muted">Nilai akhir (skala 0 sampai 100)</p></div>
+      <div class="rs"><div><b style="color:var(--ok)">${r.correct}</b>Benar</div><div><b style="color:var(--bad)">${r.wrong}</b>Salah</div><div><b>${r.unanswered}</b>Kosong</div></div>`
+      :`<div class="note">${ic('info')}<span>Nilai akan disampaikan oleh guru.</span></div>`}
+    <p class="muted">Waktu pengerjaan: <b>${fmtDur(r.submittedAt-r.startedAt)}</b></p>
+    <div class="row"><button class="btn pri" data-act="stuOut">Selesai</button></div></div></div>`;
+}
+
+/* ----- mesin ujian siswa ----- */
+function stuShell(){ const h=S.stu.screen==='lobby'?viewLobby():S.stu.screen==='exam'?viewExam():viewResult(); $('#app').innerHTML=h; updateTimerUI(); if(S.stu.screen==='exam'){ const n=$('#qnav'); if(n&&U.navOpen) n.classList.add('open'); } }
+async function stuStart(){
+  const btn=$('#startBtn'); if(btn) btn.disabled=true;
+  const gotFS = await enterFS();               // harus dipanggil langsung dari klik pengguna
+  try{
+    const v = await Server.startAttempt(S.token);
+    U.v=v; U.offset=v.serverNow-Date.now(); U.finished=false; U.idx=0; U.simOff=false; U.navOpen=false;
+    const saved=jget(LS,locKey(),null);
+    U.loc = saved || { answers:{}, flags:{}, pendA:{}, pendF:false, pendEv:[], submit:null, warned:false };
+    Object.keys(v.answers).forEach(q=>{ if(!(q in U.loc.answers) ) U.loc.answers[q]=v.answers[q]; });
+    Object.keys(v.flags||{}).forEach(q=>{ if(!(q in U.loc.flags)) U.loc.flags[q]=1; });
+    if(v.warned) U.loc.warned=true;
+    if(v.firstInc && !U.loc.firstInc) U.loc.firstInc=v.firstInc;
+    U.fsWanted=gotFS;
+    S.stu.screen='exam'; U.active=true; saveLoc(); attachGuards(); stuShell(); startLoops();
+    if(!gotFS) note('fs_unavailable');
+    if(U.loc.warned && !U.loc.ack) showWarning('resume');
+  }catch(e){ toast(e.message,'warn'); if(btn) btn.disabled=false; try{ if(document.fullscreenElement) await document.exitFullscreen(); }catch(_){} }
+}
+async function enterFS(){
+  try{ if(!document.documentElement.requestFullscreen) return false; await document.documentElement.requestFullscreen(); return true; }catch(e){ return false; }
+}
+function note(type, d){
+  if(!U.active) return;
+  const t=nowS(); U.loc.pendEv.push({ type, t, d:d||null });
+  if(COUNT_KEY[type]){
+    if(!U.loc.firstInc){            // kejadian pertama: satu-satunya peringatan
+      U.loc.firstInc=t; U.loc.warned=true; U.loc.ack=false; U.loc.pendEv.push({ type:'warning', t:t+1 }); showWarning(type);
+    } else if(t-U.loc.firstInc>INCIDENT_WINDOW && !U.finished){   // kejadian berikutnya: ujian diakhiri
+      U.finished=true; U.loc.submit={ t, auto:true, terminated:true }; saveLoc(); finishLocal(); return;
+    }
+  }
+  saveLoc(); flushSoon();
+}
+function showWarning(type){
+  const what = type==='fs_exit' ? 'Sistem mendeteksi Anda keluar dari mode layar penuh.' : type==='page_leave' ? 'Sistem mendeteksi halaman ujian dimuat ulang atau ditutup.' : type==='resume' ? 'Sistem sebelumnya mencatat Anda meninggalkan halaman ujian.' : 'Sistem mendeteksi Anda berpindah tab atau meninggalkan halaman ujian.';
+  modal(`<h3>${ic('alert')}Peringatan terakhir</h3><p><b>${what}</b> Kejadian ini sudah dicatat beserta waktunya dan akan diperiksa oleh guru.</p>
+    <div class="note warn">${ic('alert')}<span><b>Ini satu-satunya peringatan.</b> Jika sistem mendeteksi kejadian serupa sekali lagi (berpindah tab, meninggalkan halaman, atau keluar dari layar penuh), ujian Anda akan <b>langsung diakhiri otomatis</b> dan jawaban yang sudah ada dikumpulkan saat itu juga, tanpa peringatan lagi.</span></div>
+    <div class="row" style="justify-content:flex-end"><button class="btn bad" data-act="warnOk">Saya mengerti, kembali ke ujian</button></div>`, false, 'danger');
+}
+let guards=null;
+function attachGuards(){
+  detachGuards();
+  const onVis=()=>{ if(!U.active) return; if(document.hidden){ U.away=Date.now(); note('tab_hidden'); } else { note('tab_visible',{away:Math.round((Date.now()-U.away)/1000)}); } };
+  const onBlur=()=>{ if(!U.active) return; setTimeout(()=>{ if(U.active && !document.hidden && !document.hasFocus() && !U.blurLogged){ U.blurLogged=true; note('window_blur'); } },400); };
+  const onFocus=()=>{ U.blurLogged=false; };
+  const onFS=()=>{ if(!U.active) return; if(document.fullscreenElement){ note('fs_enter'); const b=$('#fsb'); if(b) b.remove(); } else if(U.fsWanted){ note('fs_exit'); if(S.stu.screen==='exam') stuShell(); } };
+  const onHide=()=>{ if(!U.active) return; note('page_leave'); flush(); };
+  document.addEventListener('visibilitychange',onVis); window.addEventListener('blur',onBlur); window.addEventListener('focus',onFocus);
+  document.addEventListener('fullscreenchange',onFS); window.addEventListener('pagehide',onHide);
+  guards={onVis,onBlur,onFocus,onFS,onHide};
+}
+function detachGuards(){
+  if(!guards) return;
+  document.removeEventListener('visibilitychange',guards.onVis); window.removeEventListener('blur',guards.onBlur); window.removeEventListener('focus',guards.onFocus);
+  document.removeEventListener('fullscreenchange',guards.onFS); window.removeEventListener('pagehide',guards.onHide); guards=null;
+}
+function startLoops(){
+  stopLoops();
+  U.timers.push(setInterval(tickTimer,250));
+  U.timers.push(setInterval(()=>flush(),5000));
+  window.addEventListener('online',onNet); window.addEventListener('offline',onNet);
+}
+function stopLoops(){ U.timers.forEach(clearInterval); U.timers=[]; window.removeEventListener('online',onNet); window.removeEventListener('offline',onNet); }
+let wasOnline=true;
+function onNet(){ const o=online(); if(o!==wasOnline){ wasOnline=o; if(U.active) note(o?'online':'offline'); if(o) flush(); updateTimerUI(); } }
+function updateTimerUI(){
+  const t=$('#timer'), s=$('#sync'); if(!U.v||S.stu?.screen!=='exam') return;
+  const rem=U.v.deadline-nowS();
+  if(t){ t.textContent=fmtCD(rem); t.className='timer'+(rem<60000?' crit':rem<600000?' low':''); }
+  if(s){ const pend=Object.keys(U.loc.pendA).length||U.loc.pendEv.length||U.loc.pendF;
+    if(!online()){ s.className='sync off'; s.innerHTML=ic('wifi')+'Offline, tersimpan di perangkat'; }
+    else if(pend){ s.className='sync'; s.textContent='Menyimpan...'; }
+    else { s.className='sync'; s.innerHTML=ic('check')+'Tersimpan'; } }
+}
+function tickTimer(){
+  if(!U.active) return;
+  updateTimerUI();
+  if(U.v.deadline-nowS()<=0 && !U.finished){ autoSubmit(); }
+}
+async function autoSubmit(){
+  U.finished=true; U.loc.submit={ t:U.v.deadline, auto:true }; saveLoc();
+  await finishLocal();
+}
+let flushT=null;
+function flushSoon(){ clearTimeout(flushT); flushT=setTimeout(flush,500); updateTimerUI(); }
+async function flush(){
+  if(!U.v || !U.loc || U.flushing) return;
+  if(!online()){ updateTimerUI(); return; }
+  const L=U.loc, ans=Object.entries(L.pendA).map(([q,x])=>({q,a:x.a,t:x.t}));
+  const evs=L.pendEv.slice(); const flagsSend=L.pendF?{...L.flags}:null; const sub=L.submit;
+  if(!ans.length && !evs.length && !flagsSend && !sub && !U.active) return;
+  U.flushing=true;
+  try{
+    const allFlags = flagsSend ? Object.fromEntries(U.v.questions.map(q=>[q.id,!!L.flags[q.id]])) : null;
+    const r = await Server.sync(S.token,{ attemptId:U.v.attemptId, answers:ans, flags:allFlags, events:evs, submit:sub });
+    U.offset=r.serverNow-Date.now();
+    ans.forEach(x=>{ if(L.pendA[x.q] && L.pendA[x.q].t===x.t) delete L.pendA[x.q]; });
+    L.pendEv.splice(0,evs.length); if(flagsSend) L.pendF=false;
+    if(sub && r.status!=='berlangsung'){ L.submit=null; U.v.result=r.result; U.v.status=r.status; }
+    saveLoc();
+    if(r.status!=='berlangsung' && U.active){ U.v.result=r.result; await finishLocal(true); }
+  }catch(e){ /* tetap di antrean lokal */ }
+  U.flushing=false; updateTimerUI();
+}
+async function finishLocal(fromServer){
+  if(!U.active && S.stu.screen==='result') return;
+  U.active=false; stopLoops(); detachGuards(); clearTimeout(flushT);
+  try{ if(document.fullscreenElement) await document.exitFullscreen(); }catch(e){}
+  closeModal();
+  if(!U.v.result && !U.loc.submit){ /* tidak ada */ }
+  if(!U.v.result){
+    // coba kirim; bila offline, tampilkan layar menunggu
+    if(online()){ try{ const r=await Server.sync(S.token,{ attemptId:U.v.attemptId, answers:Object.entries(U.loc.pendA).map(([q,x])=>({q,a:x.a,t:x.t})), events:U.loc.pendEv.slice(), submit:U.loc.submit }); U.offset=r.serverNow-Date.now(); U.loc.pendA={}; U.loc.pendEv=[]; if(r.status!=='berlangsung'){ U.loc.submit=null; U.v.result=r.result; } saveLoc(); }catch(e){} }
+  }
+  S.stu.screen='result'; stuShell();
+  if(!U.v.result) U.timers.push(setInterval(retryResult,4000));
+}
+async function retryResult(){
+  if(!online()||!U.v||U.v.result){ if(U.v&&U.v.result){ U.timers.forEach(clearInterval); U.timers=[]; stuShell(); } return; }
+  try{ const r=await Server.sync(S.token,{ attemptId:U.v.attemptId, answers:Object.entries(U.loc.pendA).map(([q,x])=>({q,a:x.a,t:x.t})), events:U.loc.pendEv.slice(), submit:U.loc.submit });
+    U.offset=r.serverNow-Date.now(); U.loc.pendA={}; U.loc.pendEv=[];
+    if(r.status!=='berlangsung'){ U.loc.submit=null; U.v.result=r.result; U.timers.forEach(clearInterval); U.timers=[]; }
+    saveLoc(); stuShell(); }catch(e){}
+}
+function setAnswer(qid, a){
+  const t=nowS();
+  if(a===null) delete U.loc.answers[qid]; else U.loc.answers[qid]=a;
+  U.loc.pendA[qid]={ a, t }; saveLoc(); flushSoon();
+}
+
+/* =====================================================================
+   AKSI (delegasi klik)
+   ===================================================================== */
+async function doLogout(){
+  if(U.active){ U.active=false; stopLoops(); detachGuards(); }
+  clearSession(); S.view='login'; S.stu=null; S.exams=[]; S.loginErr=''; render();
+}
+async function guard(fn){ try{ return await fn(); }catch(e){ toast(e.message||'Terjadi kesalahan.','warn'); } }
+
+const ACT = {
+  ltab(el){ S.loginTab=el.dataset.v; S.loginErr=''; S.fv={}; render(); },
+  theme(){ toggleTheme(); },
+  async logout(){ await doLogout(); },
+  async nav(el){ S.view=el.dataset.v; S.draft=null; await render(); },
+  async newExam(){ S.draft=newDraft(); S.edTab='set'; S.view='edit'; await render(); },
+  async edit(el){ await guard(async()=>{ S.draft=await Server.getExam(S.token,el.dataset.id); S.edTab='set'; S.view='edit'; await render(); }); },
+  copy(el){ copyText(el.dataset.v); },
+  async toggle(el){ await guard(async()=>{ const ex=S.exams.find(e=>e.id===el.dataset.id); await Server.setStatus(S.token,ex.id,ex.status==='open'?'closed':'open'); toast(ex.status==='open'?'Ujian ditutup.':'Ujian dibuka. Bagikan kode ujian kepada siswa.'); await render(); }); },
+  goMon(el){ S.monExam=el.dataset.id; S.view='monitor'; render(); },
+  goRes(el){ S.resExam=el.dataset.id; S.view='results'; render(); },
+  delAsk(el){ const ex=S.exams.find(e=>e.id===el.dataset.id); modal(`<h3>Hapus ujian?</h3><p>Ujian <b>${esc(ex.name)}</b> beserta seluruh jawaban dan nilai siswa akan dihapus permanen.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeM">Batal</button><button class="btn pri" style="background:var(--bad);border-color:var(--bad);color:#fff" data-act="delDo" data-id="${ex.id}">Ya, hapus</button></div>`); },
+  async delDo(el){ await guard(async()=>{ await Server.deleteExam(S.token,el.dataset.id); closeModal(); toast('Ujian dihapus.'); await render(); }); },
+  closeM(){ closeModal(); },
+  copyBox(){ const b=$('#csvbox'); if(b){ copyText(b.value); } },
+  /* editor */
+  gen(){ readEditor(); S.draft.code=genCode(); render(); },
+  edtab(el){ readEditor(); S.edTab=el.dataset.v; render(); },
+  addQ(){ readEditor(); S.draft.questions.push(blankQ()); render().then(()=>{ const c=document.querySelectorAll('.qe'); const l=c[c.length-1]; if(l){ l.scrollIntoView({block:'center'}); $('.q-text',l).focus(); } }); },
+  qdel(el){ readEditor(); if(S.draft.questions.length<=1){ toast('Minimal satu soal.','warn'); return; } S.draft.questions.splice(+el.dataset.i,1); render(); },
+  qup(el){ readEditor(); const i=+el.dataset.i,q=S.draft.questions; [q[i-1],q[i]]=[q[i],q[i-1]]; render(); },
+  qdn(el){ readEditor(); const i=+el.dataset.i,q=S.draft.questions; [q[i+1],q[i]]=[q[i],q[i+1]]; render(); },
+  importQ(){ readEditor(); modal(`<h3>Impor soal dari teks</h3><p class="muted">Tempel soal dengan format: pertanyaan, lalu pilihan <b>A.</b> sampai <b>E.</b>, lalu baris <b>Kunci: B</b>. Pisahkan soal dengan baris kosong.</p>
+    <textarea id="imp" style="min-height:230px" placeholder="1. Ibu kota Indonesia adalah ....&#10;A. Surabaya&#10;B. Bandung&#10;C. Jakarta&#10;D. Medan&#10;E. Makassar&#10;Kunci: C"></textarea>
+    <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeM">Batal</button><button class="btn pri" data-act="impDo">Impor</button></div>`, true); },
+  impDo(){ const qs=parseImport($('#imp').value).map(q=>({ ...q, options:LETTERS.map((_,i)=>q.options[i]||'') })); if(!qs.length){ toast('Tidak ada soal yang dapat dibaca.','warn'); return; }
+    const d=S.draft; if(d.questions.length===1 && !d.questions[0].text.trim()) d.questions=[]; d.questions.push(...qs); closeModal(); S.edTab='soal'; render(); toast(qs.length+' soal diimpor. Periksa pilihan dan kunci.'); },
+  async saveEdit(){ readEditor(); try{ const r=await Server.saveExam(S.token,S.draft); toast(r.regraded?'Ujian disimpan. Nilai yang sudah terkumpul dihitung ulang.':'Ujian disimpan.'); S.draft=null; S.view='exams'; await render(); }
+    catch(e){ modal(`<h3>Ujian belum dapat disimpan</h3><p style="white-space:pre-line">${esc(e.message)}</p><div class="row" style="justify-content:flex-end"><button class="btn pri" data-act="closeM">Perbaiki</button></div>`); } },
+  cancelEdit(){ S.draft=null; S.view='exams'; render(); },
+  /* pantau & hasil */
+  log(el){ guard(()=>showLog(el.dataset.id)); },
+  forceAsk(el){ modal(`<h3>Kumpulkan jawaban siswa ini?</h3><p>Jawaban yang sudah tersimpan akan dinilai dan ujian siswa diakhiri sekarang.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeM">Batal</button><button class="btn pri" data-act="forceDo" data-id="${el.dataset.id}">Ya, kumpulkan</button></div>`); },
+  async forceDo(el){ await guard(async()=>{ await Server.forceSubmit(S.token,el.dataset.id); closeModal(); toast('Jawaban dikumpulkan.'); refreshLive(); }); },
+  async retake(el){ await guard(async()=>{ await Server.grantRetake(S.token,S.resExam,el.dataset.no); toast('Siswa dengan nomor '+el.dataset.no+' dapat mengulang satu kali.'); }); },
+  async exp(el){ await guard(async()=>{
+    const { head, rows, name } = await exportRows(); const csv=toCSV(head,rows); const k=el.dataset.v;
+    if(k==='copy'){ await copyText(csv); return; }
+    if(k==='csv'){ await saveFile(name+'.csv', csv, 'text/csv;charset=utf-8', csv); return; }
+    if(!window.XLSX){ toast('Pustaka Excel tidak dapat dimuat. Mengunduh sebagai CSV.','warn'); await saveFile(name+'.csv', csv, 'text/csv;charset=utf-8', csv); return; }
+    const ws=XLSX.utils.aoa_to_sheet([head,...rows]); ws['!cols']=head.map((h,i)=>({wch:Math.max(10,Math.min(34,h.length+2))}));
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Hasil'); const buf=XLSX.write(wb,{type:'array',bookType:'xlsx'});
+    await saveFile(name+'.xlsx', new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}), 'application/octet-stream', csv);
+  }); },
+  /* siswa */
+  async startExam(){ await stuStart(); },
+  stuOut(){ if(U.active) return; doLogout(); },
+  goQ(el){ U.idx=+el.dataset.i; U.navOpen=false; stuShell(); },
+  prev(){ if(U.idx>0){ U.idx--; stuShell(); $('#phone').scrollTo(0,0); } },
+  next(){ if(U.idx<U.v.questions.length-1){ U.idx++; stuShell(); $('#phone').scrollTo(0,0); } },
+  ans(el){ const q=U.v.questions[U.idx]; setAnswer(q.id, el.dataset.k); stuShell(); },
+  clr(){ const q=U.v.questions[U.idx]; setAnswer(q.id,null); stuShell(); },
+  flag(){ const q=U.v.questions[U.idx]; if(U.loc.flags[q.id]) delete U.loc.flags[q.id]; else U.loc.flags[q.id]=1; U.loc.pendF=true; saveLoc(); flushSoon(); stuShell(); },
+  navOpen(){ U.navOpen=true; $('#qnav').classList.add('open'); },
+  navClose(){ U.navOpen=false; $('#qnav').classList.remove('open'); },
+  simOff(){ U.simOff=!U.simOff; onNet(); if(S.stu.screen==='result') stuShell(); else stuShell(); toast(U.simOff?'Koneksi diputus (simulasi). Jawaban tetap tersimpan di perangkat.':'Koneksi disambungkan. Menyinkronkan...'); },
+  retrySync(){ retryResult(); },
+  async warnOk(){ closeModal(); if(U.loc){ U.loc.ack=true; saveLoc(); } if(U.fsWanted && !document.fullscreenElement) await enterFS(); stuShell(); },
+  async reFS(){ const ok=await enterFS(); if(!ok) toast('Browser menolak mode layar penuh.','warn'); },
+  submitAsk(){
+    const un=U.v.questions.length-answeredCount(), fl=Object.keys(U.loc.flags).length;
+    modal(`<h3>Kumpulkan ujian?</h3><p>Anda menjawab <b>${answeredCount()}</b> dari ${U.v.questions.length} soal.${un?` <b>${un} soal belum dijawab.</b>`:''}${fl?` ${fl} soal masih ditandai untuk ditinjau.`:''}</p><p class="muted">Setelah dikumpulkan, jawaban tidak dapat diubah.</p>
+      <div class="row" style="justify-content:flex-end"><button class="btn" data-act="closeM">Kembali mengerjakan</button><button class="btn pri" data-act="submitDo">Ya, kumpulkan</button></div>`); },
+  async submitDo(){ closeModal(); U.finished=true; U.loc.submit={ t:nowS() }; saveLoc(); await finishLocal(); }
+};
+
+document.addEventListener('click', e=>{
+  const el=e.target.closest('[data-act]'); if(!el) return;
+  const f=ACT[el.dataset.act]; if(f){ e.preventDefault(); f(el); }
+});
+document.addEventListener('change', async e=>{
+  const el=e.target;
+  if(el.id==='consent'){ const b=$('#startBtn'); if(b) b.disabled=!el.checked; if(S.stu && S.stu.lobby.state==='resume' && b) b.disabled=!el.checked; }
+  if(el.dataset && el.dataset.chg==='monSel'){ S.monExam=el.value; await render(); }
+  if(el.dataset && el.dataset.chg==='resSel'){ S.resExam=el.value; await render(); }
+});
+document.addEventListener('submit', async e=>{
+  e.preventDefault();
+  if(e.target.id==='f-guru'){
+    try{ const r=await Server.loginTeacher($('#l-user').value,$('#l-pass').value); setSession('teacher',r.token,{name:r.name}); S.view='dash'; S.notifT=Date.now(); S.loginErr=''; await render(); }
+    catch(err){ S.loginErr=err.message; S.fv={user:$('#l-user').value}; render(); }
+  }
+  if(e.target.id==='f-siswa'){
+    try{ const name=$('#l-name').value, no=$('#l-no').value; const r=await Server.joinExam({ name, no, code:$('#l-code').value });
+      setSession('student',r.token,{}); S.stu={ name:name.trim(), no:no.trim(), lobby:r.lobby, screen:'lobby' }; S.view='student'; S.loginErr=''; await render(); }
+    catch(err){ S.loginErr=err.message; S.fv={name:$('#l-name').value,no:$('#l-no').value,code:$('#l-code').value}; render(); }
+  }
+});
+
+/* =====================================================================
+   RENDER & SIKLUS HIDUP
+   ===================================================================== */
+async function render(){
+  if(S.view==='login'){ $('#app').innerHTML=viewLogin(); return; }
+  if(S.view==='student'){ stuShell(); return; }
+  try{ $('#app').innerHTML = await viewTeacher(); const on=$('.nav .on'); if(on) on.scrollIntoView({inline:'center',block:'nearest'}); }
+  catch(e){ if(e.code===403){ await doLogout(); } else { $('#app').innerHTML=`<div class="main"><div class="card empty">${esc(e.message)}</div></div>`; } }
+}
+async function refreshLive(){
+  if(S.role!=='teacher') return;
+  try{
+    if(S.view==='monitor' && $('#mon-live')){ $('#mon-live').innerHTML=await monLive(); }
+    else if(S.view==='dash' && $('#dash-live')){ $('#dash-live').innerHTML=dashLive(await Server.overview(S.token)); }
+    else if(S.view==='results' && $('#res-live') && !$('#mroot').firstChild){ $('#res-live').innerHTML=await resLive(); }
+    const ov=await Server.overview(S.token);
+    const fresh=ov.feed.filter(f=>f.t>S.notifT).sort((a,b)=>a.t-b.t);
+    if(fresh.length){ S.notifT=Math.max(...fresh.map(f=>f.t)); fresh.slice(-3).forEach(f=>toast(`${f.name} (${f.no}): ${EV[f.type][0]}`,'warn')); }
+    const b=$('#b-act'); if(b) b.textContent=ov.active;
+  }catch(e){}
+}
+setInterval(refreshLive,1000);
+window.addEventListener('storage', e=>{ if(e.key===DBK && S.role==='teacher') refreshLive(); });
+
+async function boot(){
+  themeInit();
+  const tok=jget(SS,'seg:tok',null);
+  if(tok && tok.role==='teacher'){
+    try{ await Server.overview(tok.token); S.role='teacher'; S.token=tok.token; S.name=tok.extra.name||'Guru'; S.view='dash'; S.notifT=Date.now(); }catch(e){ SS.del('seg:tok'); }
+  } else if(tok && tok.role==='student'){
+    // lanjutkan sesi siswa setelah muat ulang: kembali ke lobi agar fullscreen dapat diminta lewat klik
+    try{ const all=jget(LS,SESK,{}); const s=all[tok.token]; if(!s) throw 0; const db=loadDB(); const ex=db.exams.find(e=>e.id===s.examId);
+      S.role='student'; S.token=tok.token; S.stu={ name:s.name, no:s.no, lobby:Server._lobby(db,ex,s.no), screen:'lobby' }; S.view='student';
+      if(S.stu.lobby.state==='resume'){ /* waktu tetap berjalan; pengguna menekan Lanjutkan */ }
+    }catch(e){ SS.del('seg:tok'); }
+  }
+  await render();
+}
+boot();
+</script>
+
+</body></html>
